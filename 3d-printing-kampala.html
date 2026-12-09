@@ -250,6 +250,39 @@
     .subnav { transition: top .25s ease; }
     body.head-up .subnav { top: 0; }
   }
+  /* 3D printing hero: blueprint scheme with the glowing printer drawing (assets/tis/print3d.svg) */
+  .hero.bp { position: relative; overflow: hidden; padding: 64px 0 72px;
+    background:
+      radial-gradient(ellipse at 76% 50%, rgba(47,127,193,.22), transparent 55%),
+      repeating-linear-gradient(0deg, rgba(111,184,238,.11) 0 1px, transparent 1px 160px),
+      repeating-linear-gradient(90deg, rgba(111,184,238,.11) 0 1px, transparent 1px 160px),
+      repeating-linear-gradient(0deg, rgba(111,184,238,.05) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(90deg, rgba(111,184,238,.05) 0 1px, transparent 1px 40px),
+      linear-gradient(160deg, #0B1B30 0%, #0A1626 55%, #0D2238 100%); }
+  .hero.bp .hero-grid { gap: 24px; min-height: clamp(400px, 35vw, 720px); }
+  @media (min-width: 960px) { .hero.bp .hero-grid { grid-template-columns: 1.3fr 1fr; } }
+  /* tint behind the text for legibility */
+  .hero.bp::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: rgba(5,14,27,.55); }
+  @media (min-width: 960px) { .hero.bp::before { background: linear-gradient(90deg, rgba(5,14,27,.88) 0%, rgba(5,14,27,.80) 30%, rgba(5,14,27,.55) 45%, rgba(5,14,27,.18) 56%, rgba(5,14,27,0) 64%); } }
+  .hero.bp .hero-copy { position: relative; z-index: 1; }
+  .hero.bp .hero-art { position: relative; z-index: 1; }
+  .hero.bp .eyebrow { color: #4FB0F0; font-size: clamp(.95rem, 1vw, 1.3rem); letter-spacing: .1em; }
+  .hero.bp .eyebrow::before { width: 8px; height: 8px; border-radius: 50%; background: #4FB0F0; margin-right: 10px; }
+  .hero.bp h1 { font-family: "Inter", system-ui, sans-serif; font-weight: 700; letter-spacing: -.03em; line-height: 1.06; font-size: clamp(2.5rem, 3.75vw, 4.8rem); max-width: 15ch; margin: .25em 0 .45em; }
+  .hero.bp h1 .hl { color: #3DB5F5; }
+  .hero.bp h1 br { display: none; }
+  @media (min-width: 960px) { .hero.bp h1 { max-width: none; white-space: nowrap; } .hero.bp h1 br { display: inline; } }
+  .hero.bp .lead { color: rgba(255,255,255,.86); font-size: clamp(1.05rem, 1.15vw, 1.45rem); max-width: 34em; }
+  .hero.bp .hero-ctas { margin: 30px 0 0; }
+  .hero-art { justify-self: end; width: min(660px, 100%); margin-right: -2vw; }
+  .hero-art img { display: block; width: 100%; height: auto; }
+  @media (max-width: 959px) { .hero.bp .hero-art { position: absolute; z-index: 0; right: -150px; top: 0; width: 420px; opacity: .3; pointer-events: none; } }
+  /* At-a-glance strip under the hero */
+  .glance { padding: 34px 0; background: #fff; border-bottom: 1px solid var(--line); }
+  .glance dl { margin: 0; display: grid; gap: 18px 28px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .glance dt { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--spruce); margin-bottom: 4px; }
+  .glance dd { margin: 0; color: var(--ink); font-size: .98rem; }
+  .glance .trust { margin-top: 20px; color: var(--muted); }
   /* Service pages */
   .crumbs { font-size: .85rem; color: rgba(255,255,255,.75); margin-bottom: 14px; }
   .crumbs a { color: rgba(255,255,255,.9); }
@@ -332,33 +365,35 @@
 </div>
 
 <main>
-  <section class="dark hero">
+  <section class="dark hero bp">
     <div class="wrap wrap-wide hero-grid">
-      <div>
-        <div class="crumbs"><a href="index.html">EL-SYS</a> › <a href="tis.html">TiS</a> › 3D printing</div>
+      <div class="hero-copy">
         <div class="eyebrow">3D printing service · Kampala</div>
-        <h1>3D printing in Kampala: prototypes, spares and jigs in days</h1>
-        <p class="lead">Send an STL, STEP or 3MF file, or a photo of the part with a ruler beside it. We model it if needed, print it in the right material, check the fit and deliver in Kampala or by courier upcountry.</p>
+        <h1><span class="hl">3D printing</span> in Kampala:<br> prototypes, spares<br> and jigs in days</h1>
+        <p class="lead">Send your STL, STEP or 3MF file. We model it if needed, print it in the right material, and deliver anywhere in Uganda.</p>
         <div class="hero-ctas">
           <a class="btn btn-amber" href="https://wa.me/256701475685?text=Hello%20TiS%2C%20I%27d%20like%20a%203D%20printing%20quote.%20Details%3A%20" target="_blank" rel="noopener">Get a 3D printing quote</a>
           <a class="btn btn-ghost" href="#materials">See materials</a>
         </div>
-        <ul class="trust">
-          <li>Quoted before printing</li>
-          <li>Pay in UGX: MoMo or bank</li>
-          <li>Your files kept confidential</li>
-        </ul>
       </div>
-      <aside class="facts-card">
-        <h2>At a glance</h2>
-        <dl>
-          <div><dt>Turnaround</dt><dd>Usually within days, depending on size and quantity</dd></div>
-          <div><dt>Materials</dt><dd>PLA, PETG, ABS / ASA, TPU, nylon and resin</dd></div>
-          <div><dt>Files</dt><dd>.stl .step .3mf .obj, or a photo with a ruler</dd></div>
-          <div><dt>Quantities</dt><dd>One-offs, prototypes and short runs</dd></div>
-          <div><dt>Delivery</dt><dd>Kampala, or courier anywhere in Uganda</dd></div>
-        </dl>
-      </aside>
+      <div class="hero-art" aria-hidden="true"><img src="assets/tis/print3d.svg" alt="" width="600" height="680"></div>
+    </div>
+  </section>
+
+  <section class="glance" aria-label="3D printing at a glance">
+    <div class="wrap wrap-wide">
+      <dl>
+        <div><dt>Turnaround</dt><dd>Usually within days, depending on size and quantity</dd></div>
+        <div><dt>Materials</dt><dd>PLA, PETG, ABS / ASA, TPU, nylon and resin</dd></div>
+        <div><dt>Files</dt><dd>.stl .step .3mf .obj, or a photo with a ruler</dd></div>
+        <div><dt>Quantities</dt><dd>One-offs, prototypes and short runs</dd></div>
+        <div><dt>Delivery</dt><dd>Kampala, or courier anywhere in Uganda</dd></div>
+      </dl>
+      <ul class="trust">
+        <li>Quoted before printing</li>
+        <li>Pay in UGX: MoMo or bank</li>
+        <li>Your files kept confidential</li>
+      </ul>
     </div>
   </section>
 
