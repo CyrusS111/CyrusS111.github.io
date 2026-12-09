@@ -250,6 +250,135 @@
     .subnav { transition: top .25s ease; }
     body.head-up .subnav { top: 0; }
   }
+  /* ---------- Shop Parts page (Dec 2026 mockup) ---------- */
+  .shopbar { background: #0A1A2E; }
+  .shopbar .sb-top { gap: 22px; min-height: 76px; }
+  .sb-search { flex: 1 1 auto; max-width: 690px; margin-left: clamp(0px, 3vw, 54px); display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border: 1px solid rgba(143,214,255,.28); border-radius: 10px; background: rgba(255,255,255,.04); color: #8FA6BD; }
+  .sb-search:focus-within { border-color: #4FB0F0; box-shadow: 0 0 0 3px rgba(79,176,240,.18); }
+  .sb-search svg { width: 20px; height: 20px; flex: none; }
+  .sb-search input { flex: 1 1 auto; min-height: 0; height: 100%; border: 0; padding: 0; background: transparent; color: #fff; font: inherit; font-size: 1rem; outline: 0; }
+  .sb-search input::placeholder { color: #8FA6BD; }
+  .sb-search button { border: 0; background: none; color: inherit; padding: 4px; cursor: pointer; display: grid; }
+  .sb-search button:hover { color: #fff; }
+  .sb-div { width: 1px; height: 34px; background: rgba(143,214,255,.22); flex: none; }
+  .subnav .sb-order { border: 0; border-radius: 8px; background: #2F7FC1; color: #fff; min-height: 44px; padding: 0 16px; font-weight: 700; box-shadow: 0 4px 14px rgba(47,127,193,.35); }
+  .subnav .sb-order:hover, .subnav .sb-order:focus-visible { background: var(--amber); color: var(--slate); }
+  .subnav .sb-order .count { background: rgba(255,255,255,.22); color: #fff; }
+  .sb-link { flex: none; display: inline-flex; align-items: center; gap: 8px; color: #D5E3F0; text-decoration: none; font-weight: 600; white-space: nowrap; }
+  .sb-link svg { width: 20px; height: 20px; }
+  .sb-link:hover, .sb-link:focus-visible { color: var(--amber); }
+  .sb-nav { border-top: 1px solid rgba(111,184,238,.14); }
+  .sb-nav .wrap { justify-content: center; min-height: 0; }
+  .sb-nav nav { flex: 0 1 auto; align-items: stretch; overflow: visible; }
+  .sb-nav nav a, .cat-menu summary { min-height: 52px; }
+  .cat-menu { position: relative; display: flex; }
+  .cat-menu summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; color: #AFC3D8; font-weight: 600; font-size: .95rem; cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; }
+  .cat-menu summary::-webkit-details-marker { display: none; }
+  .cat-menu summary::after { content: ""; border: 5px solid transparent; border-top-color: currentColor; margin-top: 5px; }
+  .cat-menu summary:hover, .cat-menu[open] summary { color: #fff; background: rgba(255,255,255,.06); }
+  .cat-menu .menu { position: absolute; top: 100%; left: 0; z-index: 30; min-width: 270px; padding: 8px; background: #fff; border-radius: 10px; box-shadow: 0 18px 40px rgba(0,0,0,.3); }
+  .cat-menu .menu a { display: block; min-height: 0; padding: 9px 12px; border: 0; border-radius: 6px; color: var(--ink); font-size: .95rem; font-weight: 500; }
+  .cat-menu .menu a:hover, .cat-menu .menu a[aria-current="true"] { background: var(--blue-tint); color: var(--blue-dark); }
+  @media (min-width: 1100px) { .sb-nav nav a, .cat-menu summary { font-size: clamp(.95rem, .85vw, 1.1rem); padding: 0 clamp(12px, .8vw, 16px); } .sb-search input { font-size: clamp(1rem, .85vw, 1.1rem); } }
+  @media (max-width: 900px) {
+    .shopbar { position: relative; top: auto; }
+    .shopbar .sb-top { flex-wrap: wrap; min-height: 0; padding-top: 10px; padding-bottom: 10px; gap: 10px; }
+    .sb-search { order: 5; flex: 1 1 100%; max-width: none; margin: 0; }
+    .sb-div { display: none; }
+    .subnav .sb-order { margin-left: auto; }
+    .sb-link span { display: none; }
+    .sb-nav .wrap { justify-content: flex-start; padding-top: 8px; padding-bottom: 8px; }
+    .sb-nav nav { flex-wrap: wrap; gap: 4px; }
+    .cat-menu summary { min-height: 34px; padding: 0 10px; font-size: .88rem; border-radius: 6px; border-bottom-width: 2px; background: rgba(255,255,255,.06); }
+  }
+  /* compact hero */
+  .hero.shop-hero { position: relative; overflow: hidden; padding: 34px 0 30px;
+    background:
+      radial-gradient(ellipse at 82% 50%, rgba(47,127,193,.22), transparent 50%),
+      repeating-linear-gradient(0deg, rgba(111,184,238,.10) 0 1px, transparent 1px 160px),
+      repeating-linear-gradient(90deg, rgba(111,184,238,.10) 0 1px, transparent 1px 160px),
+      linear-gradient(160deg, #0B1B30 0%, #0A1626 55%, #0D2238 100%); }
+  .hero.shop-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(5,14,27,.85) 0%, rgba(5,14,27,.6) 45%, rgba(5,14,27,0) 70%); }
+  .shop-hero .wrap { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .shop-hero .crumbs { color: rgba(255,255,255,.72); font-size: clamp(.85rem, .85vw, 1.05rem); margin-bottom: 14px; }
+  .shop-hero .crumbs a { color: rgba(255,255,255,.85); text-decoration: none; } .shop-hero .crumbs a:hover { color: var(--amber); }
+  .shop-hero .eyebrow { color: #4FB0F0; font-size: clamp(.9rem, .85vw, 1.05rem); letter-spacing: .06em; margin-bottom: 8px; }
+  .shop-hero .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: #4FB0F0; margin-right: 8px; }
+  .shop-hero h1 { font-size: clamp(1.9rem, 2.1vw, 2.6rem); margin: 0 0 6px; }
+  .shop-hero .lead { color: rgba(255,255,255,.82); font-size: clamp(1rem, .95vw, 1.2rem); margin: 0; max-width: none; }
+  .shop-hero .art { flex: none; width: clamp(160px, 11vw, 230px); margin-right: clamp(0px, 2vw, 40px); }
+  .shop-hero .art img { display: block; width: 100%; height: auto; }
+  @media (max-width: 760px) { .shop-hero .art { display: none; } }
+  .shop-search { padding-top: 28px; padding-bottom: 6px; }
+  .big-search { display: flex; gap: 18px; }
+  .bs-box { flex: 1 1 auto; display: flex; align-items: center; gap: 12px; height: clamp(54px, 3.3vw, 66px); padding: 0 18px; background: #fff; border: 1px solid #CBD5E1; border-radius: 8px; color: #64748B; box-shadow: 0 1px 2px rgba(20,34,51,.05); }
+  .bs-box:focus-within { border-color: #2F7FC1; box-shadow: 0 0 0 3px rgba(47,127,193,.15); }
+  .bs-box svg { width: 22px; height: 22px; flex: none; }
+  .bs-box input { flex: 1 1 auto; border: 0; min-height: 0; height: 100%; padding: 0; background: transparent; font: inherit; font-size: clamp(1.05rem, 1.15vw, 1.4rem); color: var(--ink); outline: 0; }
+  .bs-box input::placeholder { color: #64748B; }
+  .bs-btn { flex: none; min-width: clamp(110px, 6.2vw, 124px); padding: 0 24px; border: 0; border-radius: 8px; background: #1F5FC4; color: #fff; font: inherit; font-weight: 600; font-size: clamp(1.05rem, 1.1vw, 1.3rem); cursor: pointer; box-shadow: 0 4px 14px rgba(31,95,196,.3); }
+  .bs-btn:hover, .bs-btn:focus-visible { background: var(--amber); color: var(--slate); }
+  .popular { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 14px; color: var(--muted); font-size: .95rem; }
+  .popular button { border: 0; border-radius: 4px; padding: 3px 8px; background: #E2E8F0; color: var(--ink); font: inherit; font-size: .95rem; cursor: pointer; }
+  .popular button:hover, .popular button[aria-pressed="true"] { background: var(--blue-tint); color: var(--blue-dark); }
+  .shop-sec .res-bar { justify-content: flex-end; margin-top: 30px; }
+  .rb-sep { width: 1px; height: 16px; background: #CBD5E1; }
+  .sort { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); cursor: pointer; }
+  .sort select { min-height: 0; width: auto; padding: 2px 4px; border: 0; background: transparent; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
+  @media (min-width: 980px) { .shop-grid .filters { margin-top: 30px; } }
+  @media (max-width: 600px) { .big-search { gap: 10px; } .bs-btn { min-width: 0; padding: 0 16px; } .shop-sec .res-bar { justify-content: space-between; margin-top: 12px; } .rb-sep { display: none; } }
+  /* shop: filters + product grid */
+  .shop-sec { background: #F1F5F9; padding: 0 0 56px; scroll-margin-top: 200px; }
+  .shop-grid { display: grid; gap: 22px; grid-template-columns: 1fr; padding-top: 2px; }
+  @media (min-width: 980px) { .shop-grid { grid-template-columns: minmax(250px, 310px) 1fr; } }
+  .filters { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 18px 8px; align-self: start; color: var(--ink); }
+  .filters summary { display: none; }
+  .filters h2 { font-family: "Inter", sans-serif; font-size: .92rem; font-weight: 500; letter-spacing: .03em; text-transform: uppercase; color: #3D4B5C; margin: 0 0 8px; }
+  .filters .grp { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .filters .grp:last-of-type { border-bottom: 0; margin-bottom: 4px; }
+  #f-cats { list-style: none; margin: 0; padding: 0; }
+  #f-cats button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 4px 6px 4px 18px; border: 0; border-radius: 6px; background: none; font: inherit; font-size: .96rem; color: var(--ink); text-align: left; cursor: pointer; position: relative; }
+  #f-cats button::before { content: ""; position: absolute; left: 6px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: #9AA8B8; }
+  #f-cats button small { color: var(--muted); font-size: .92rem; }
+  #f-cats button:hover { background: #F1F5F9; }
+  #f-cats button[aria-pressed="true"] { background: var(--blue-tint); color: var(--blue-dark); font-weight: 600; }
+  #f-cats button[aria-pressed="true"]::before { background: #2F7FC1; }
+  .filters label { display: flex; align-items: center; gap: 8px; font-size: .96rem; padding: 3px 0; cursor: pointer; }
+  .filters label small { color: var(--muted); margin-left: auto; }
+  .filters input[type="checkbox"] { width: 17px; height: 17px; min-height: 0; margin: 0; accent-color: #2F7FC1; flex: none; }
+  #f-brands { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 0 12px; }
+  .f-clear { border: 0; background: none; color: #2F7FC1; font: inherit; font-weight: 600; padding: 4px 0 10px; cursor: pointer; }
+  .f-clear:hover { color: var(--amber); }
+  .res-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 14px 2px 12px; color: var(--muted); font-size: .92rem; }
+  .shop-sec .products { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  @media (min-width: 1500px) { .shop-sec .products { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .shop-sec .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+  .shop-sec .prod { border-radius: 10px; box-shadow: 0 1px 3px rgba(20,34,51,.06); transition: box-shadow .15s, transform .15s; }
+  .shop-sec .prod:hover { box-shadow: 0 10px 24px rgba(20,34,51,.1); transform: translateY(-2px); }
+  .shop-sec .prod .ph { aspect-ratio: 4 / 3; background: #fff; border-bottom: 1px solid var(--line); }
+  .shop-sec .prod .ph img { object-fit: contain; padding: 6% 10%; mix-blend-mode: multiply; }
+  .shop-sec .prod .body { padding: 16px; gap: 8px; }
+  .shop-sec .brand { font-size: .82rem; letter-spacing: .03em; text-transform: uppercase; color: #536274; }
+  .shop-sec .prod h3 { font-size: clamp(1rem, .95vw, 1.12rem); font-weight: 600; line-height: 1.3; }
+  .shop-sec .stock { display: inline-flex; align-items: center; gap: 5px; border-radius: 4px; padding: 3px 8px; font-size: .82rem; font-weight: 500; }
+  .shop-sec .stock svg { width: 13px; height: 13px; }
+  .shop-sec .stock.k { background: #E6F4EA; color: #1E7B3A; } .shop-sec .stock.l { background: #FFF1D6; color: #8A5A00; } .shop-sec .stock.i { background: #E8EEF6; color: #2F4A68; }
+  .shop-sec .price { font-family: "Inter", sans-serif; font-size: clamp(1.1rem, 1vw, 1.25rem); color: var(--ink); padding-top: 4px; }
+  .shop-sec .add { gap: 10px; align-items: stretch; }
+  .btn-cart { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 0 12px; border: 0; border-radius: 4px; background: #1F5FC4; color: #fff; font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer; white-space: nowrap; }
+  .btn-cart svg { width: 18px; height: 18px; }
+  .btn-cart:hover, .btn-cart:focus-visible { background: var(--amber); color: var(--slate); }
+  .qty { display: inline-flex; align-items: center; gap: 6px; padding: 0 4px 0 10px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-size: .9rem; }
+  .shop-sec .qty input { width: 46px; min-height: 40px; padding: 0 2px; border: 0; font-weight: 600; color: var(--ink); background: transparent; }
+  @media (max-width: 979px) {
+    .filters { padding: 0; }
+    .filters summary { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; font-weight: 700; cursor: pointer; list-style: none; }
+    .filters summary::-webkit-details-marker { display: none; }
+    .filters summary::after { content: "+"; font-size: 1.3rem; color: var(--muted); }
+    .filters[open] summary::after { content: "–"; }
+    .filters .f-body { padding: 0 16px 8px; }
+  }
+  @media (max-width: 520px) { .add { flex-direction: column; } .qty { justify-content: space-between; } .btn-cart { font-size: .9rem; } }
   /* Service pages */
   .crumbs { font-size: .85rem; color: rgba(255,255,255,.75); margin-bottom: 14px; }
   .crumbs a { color: rgba(255,255,255,.9); }
@@ -281,7 +410,7 @@
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@graph": [
   { "@type": "Service", "@id": "https://el-sysce.com/industrial-parts-kampala.html#service", "name": "Genuine industrial parts in Kampala", "serviceType": "Industrial parts supply", "url": "https://el-sysce.com/industrial-parts-kampala.html", "description": "Supply of genuine SMC and Festo pneumatics, Schneider Electric switchgear and drives, Omron sensors, Mean Well power supplies, SKF bearings and fasteners from authorised suppliers, priced in UGX.", "areaServed": { "@type": "Country", "name": "Uganda" }, "provider": { "@type": "ProfessionalService", "@id": "https://el-sysce.com/#organization", "name": "EL-SYS Controls & Engineering Ltd", "url": "https://el-sysce.com/", "telephone": "+256701475685", "address": { "@type": "PostalAddress", "addressLocality": "Kampala", "addressCountry": "UG" } } },
-  { "@type": "BreadcrumbList", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "EL-SYS", "item": "https://el-sysce.com/" }, { "@type": "ListItem", "position": 2, "name": "TiS", "item": "https://el-sysce.com/tis.html" }, { "@type": "ListItem", "position": 3, "name": "Genuine parts", "item": "https://el-sysce.com/industrial-parts-kampala.html" } ] },
+  { "@type": "BreadcrumbList", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "EL-SYS", "item": "https://el-sysce.com/" }, { "@type": "ListItem", "position": 2, "name": "TiS", "item": "https://el-sysce.com/tis.html" }, { "@type": "ListItem", "position": 3, "name": "Shop Parts", "item": "https://el-sysce.com/industrial-parts-kampala.html" } ] },
   { "@type": "FAQPage", "mainEntity": [
     { "@type": "Question", "name": "Are your SMC, Festo and Schneider parts genuine?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. All branded items are genuine stock from certified suppliers or their authorised representatives. We do not sell copies." } },
     { "@type": "Question", "name": "Where can I buy SMC or Festo pneumatic parts in Kampala?", "acceptedAnswer": { "@type": "Answer", "text": "From the TiS shop: many common valves, cylinders, fittings and tubing are in stock in Kampala, and others come from local authorised suppliers in 2 to 5 days or by import order in 2 to 4 weeks." } },
@@ -290,6 +419,9 @@
     { "@type": "Question", "name": "How do I pay and get the parts?", "acceptedAnswer": { "@type": "Answer", "text": "Pay by mobile money or bank transfer. We deliver in Kampala or send by courier upcountry." } }
   ] }
 ] }
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"TiS shop: genuine industrial parts in Kampala","numberOfItems":27,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"Hex bolt M10 × 50, grade 8.8","sku":"FX-HB-M10x50","description":"ISO 4017, zinc plated, full thread. Fasteners \u0026 fixings.","category":"Fasteners \u0026 fixings","image":"https://el-sysce.com/assets/products/shop/fx-hb-m10x50-88.jpg","offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":1000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"Hex nut M10, stainless A2-70","sku":"FX-NUT-M10-A2","description":"ISO 4032. Fasteners \u0026 fixings.","category":"Fasteners \u0026 fixings","image":"https://el-sysce.com/assets/products/shop/fx-nut-m10-a2.jpg","offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":700,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"Fischer FAZ II 12/10 bolt anchor","sku":"FX-FAZ-M12","description":"M12 × 100, approved for concrete. Fasteners \u0026 fixings.","category":"Fasteners \u0026 fixings","image":"https://el-sysce.com/assets/products/shop/fx-faz-m12.jpg","brand":{"@type":"Brand","name":"Fischer"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":12000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/BackOrder","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"SKF 6204-2RSH ball bearing","sku":"MP-SKF-6204","description":"20 × 47 × 14 mm, sealed both sides. Mechanical \u0026 power transmission.","category":"Mechanical \u0026 power transmission","image":"https://el-sysce.com/assets/products/shop/mp-brg-6204-2rs.jpg","brand":{"@type":"Brand","name":"SKF"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":28000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":5,"item":{"@type":"Product","name":"Gates A42 classical V-belt","sku":"MP-A42","description":"Section A, 1067 mm inside length. Mechanical \u0026 power transmission.","category":"Mechanical \u0026 power transmission","image":"https://el-sysce.com/assets/products/shop/mp-vb-a42.jpg","brand":{"@type":"Brand","name":"Gates"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":30000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/BackOrder","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":6,"item":{"@type":"Product","name":"Lovejoy L075 jaw coupling set","sku":"MP-L075","description":"2 hubs + spider, bores to 22 mm. Mechanical \u0026 power transmission.","category":"Mechanical \u0026 power transmission","image":"https://el-sysce.com/assets/products/shop/mp-cpl-l075.jpg","brand":{"@type":"Brand","name":"Lovejoy"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":150000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/PreOrder","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":7,"item":{"@type":"Product","name":"Aluminium T-slot profile 40 × 40","sku":"MP-TSLOT-4040","description":"Cut to length, slot 8. Mechanical \u0026 power transmission.","category":"Mechanical \u0026 power transmission","image":"https://el-sysce.com/assets/products/shop/mp-tslot-4040.jpg","offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":85000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/BackOrder","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":8,"item":{"@type":"Product","name":"Schneider Acti9 iC60N MCB, 1P C16","sku":"EL-A9F44116","description":"16 A, C curve, 6 kA. Electrical \u0026 panel.","category":"Electrical \u0026 panel","image":"https://el-sysce.com/assets/products/shop/el-mcb-c16-1p.jpg","brand":{"@type":"Brand","name":"Schneider Electric"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":38000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":9,"item":{"@type":"Product","name":"Schneider TeSys D contactor LC1D18P7","sku":"EL-LC1D18P7","description":"18 A AC-3, 230 V AC coil, 1NO+1NC. Electrical \u0026 panel.","category":"Electrical \u0026 panel","image":"https://el-sysce.com/assets/products/shop/el-ct-18a-230.jpg","brand":{"@type":"Brand","name":"Schneider Electric"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":180000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":10,"item":{"@type":"Product","name":"Schneider TeSys D contactor LC1D115P7","sku":"EL-LC1D115P7","description":"115 A AC-3, 230 V AC coil. Electrical \u0026 panel.","category":"Electrical \u0026 panel","image":"https://el-sysce.com/assets/products/shop/el-ct-100a.jpg","brand":{"@type":"Brand","name":"Schneider Electric"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":1650000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/PreOrder","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":11,"item":{"@type":"Product","name":"Schneider Spacial S3D enclosure","sku":"EL-NSYS3D4320P","description":"400 × 300 × 200 mm, IP66, with plate. Electrical \u0026 panel.","category":"Electrical \u0026 panel","image":"https://el-sysce.com/assets/products/shop/el-enc-400x300.jpg","brand":{"@type":"Brand","name":"Schneider Electric"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":620000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/BackOrder","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":12,"item":{"@type":"Product","name":"Schneider Altivar 12 drive, 2.2 kW","sku":"CA-ATV12HU22M2","description":"1-phase 230 V in, 3-phase out. Control \u0026 automation.","category":"Control \u0026 automation","image":"https://el-sysce.com/assets/products/shop/ca-vfd-2-2-1p.jpg","brand":{"@type":"Brand","name":"Schneider Electric"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":1600000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/BackOrder","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":13,"item":{"@type":"Product","name":"Omron E2E inductive sensor M18","sku":"CA-E2E-M18","description":"PNP NO, 8 mm, 10–30 V DC. Control \u0026 automation.","category":"Control \u0026 automation","image":"https://el-sysce.com/assets/products/shop/ca-e2e-m18.jpg","brand":{"@type":"Brand","name":"Omron"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":260000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/BackOrder","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":14,"item":{"@type":"Product","name":"Mean Well NDR-120-24 power supply","sku":"CA-NDR-120-24","description":"24 V DC, 5 A, DIN rail. Control \u0026 automation.","category":"Control \u0026 automation","image":"https://el-sysce.com/assets/products/shop/ca-ndr-120-24.jpg","brand":{"@type":"Brand","name":"Mean Well"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":140000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":15,"item":{"@type":"Product","name":"Festo DSBC ISO cylinder 32 × 100","sku":"PN-DSBC-32x100","description":"ISO 15552, double acting, cushioned. Pneumatics.","category":"Pneumatics","image":"https://el-sysce.com/assets/products/shop/pn-dsbc-32x100.jpg","brand":{"@type":"Brand","name":"Festo"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":650000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/BackOrder","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":16,"item":{"@type":"Product","name":"Festo ADN compact cylinder 25 × 25","sku":"PN-ADN-25x25","description":"Double acting, magnetic piston. Pneumatics.","category":"Pneumatics","image":"https://el-sysce.com/assets/products/shop/pn-adn-25x25.jpg","brand":{"@type":"Brand","name":"Festo"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":320000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/BackOrder","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":17,"item":{"@type":"Product","name":"Pneumatic rotary actuator, double acting","sku":"PN-ROT-DA","description":"Quarter-turn, ISO 5211, for valves. Pneumatics.","category":"Pneumatics","image":"https://el-sysce.com/assets/products/shop/pn-rot-da.jpg","offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":600000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/PreOrder","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":18,"item":{"@type":"Product","name":"SMC 5/2 solenoid valve SY5120","sku":"PN-SY5120","description":"1/4\", 24 V DC coil. Pneumatics.","category":"Pneumatics","image":"https://el-sysce.com/assets/products/shop/pn-sy5120.jpg","brand":{"@type":"Brand","name":"SMC"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":350000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":19,"item":{"@type":"Product","name":"SMC AC20 filter-regulator-lubricator","sku":"PN-AC20","description":"1/4\", with gauge. Pneumatics.","category":"Pneumatics","image":"https://el-sysce.com/assets/products/shop/pn-ac20.jpg","brand":{"@type":"Brand","name":"SMC"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":450000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/BackOrder","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":20,"item":{"@type":"Product","name":"Festo PUN-8 polyurethane tubing","sku":"PN-PUN-8","description":"8 mm OD, blue. Pneumatics.","category":"Pneumatics","image":"https://el-sysce.com/assets/products/shop/pn-pun-8.jpg","brand":{"@type":"Brand","name":"Festo"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":6000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":21,"item":{"@type":"Product","name":"Festo QS-1/4-8 push-in fitting","sku":"PN-QS-1/4-8","description":"Straight, 1/4\" × 8 mm tube. Pneumatics.","category":"Pneumatics","image":"https://el-sysce.com/assets/products/shop/pn-qs-1-4-8.jpg","brand":{"@type":"Brand","name":"Festo"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":25000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":22,"item":{"@type":"Product","name":"Festo GRLA flow control valve","sku":"PN-GRLA","description":"1/4\" × 8 mm. Pneumatics.","category":"Pneumatics","image":"https://el-sysce.com/assets/products/shop/pn-grla.jpg","brand":{"@type":"Brand","name":"Festo"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":45000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/BackOrder","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":23,"item":{"@type":"Product","name":"Relay module 5 V, 1 channel","sku":"EC-RLY-5V","description":"Opto-isolated, 10 A contact. Electronics \u0026 prototyping.","category":"Electronics \u0026 prototyping","image":"https://el-sysce.com/assets/products/shop/ec-rly-5v-1ch.jpg","offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":8000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":24,"item":{"@type":"Product","name":"Resistor kit, 600 pcs","sku":"EC-RES-600","description":"30 values, 1/4 W, 1 % metal film. Electronics \u0026 prototyping.","category":"Electronics \u0026 prototyping","image":"https://el-sysce.com/assets/products/shop/ec-res-kit.jpg","offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":35000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":25,"item":{"@type":"Product","name":"Espressif ESP32-DevKitC","sku":"PR-ESP32","description":"Wi-Fi + Bluetooth. Electronics \u0026 prototyping.","category":"Electronics \u0026 prototyping","image":"https://el-sysce.com/assets/products/shop/pr-esp32-dev.jpg","brand":{"@type":"Brand","name":"Espressif"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":55000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":26,"item":{"@type":"Product","name":"Arduino Uno Rev3 (genuine)","sku":"PR-A000066","description":"A000066 · ATmega328P. Electronics \u0026 prototyping.","category":"Electronics \u0026 prototyping","image":"https://el-sysce.com/assets/products/shop/pr-ard-uno.jpg","brand":{"@type":"Brand","name":"Arduino"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":150000,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","seller":{"@id":"https://el-sysce.com/#organization"}}}},{"@type":"ListItem","position":27,"item":{"@type":"Product","name":"Bosch PRO cutting disc 115 mm","sku":"TC-BOSCH-115","description":"115 × 1 × 22.23 mm, stainless and metal. Tools \u0026 consumables.","category":"Tools \u0026 consumables","image":"https://el-sysce.com/assets/products/shop/tc-ctd-115.jpg","brand":{"@type":"Brand","name":"Bosch"},"offers":{"@type":"Offer","url":"https://el-sysce.com/industrial-parts-kampala.html#shop","priceCurrency":"UGX","price":7500,"itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","seller":{"@id":"https://el-sysce.com/#organization"}}}}]}
 </script>
 </head>
 <body>
@@ -313,54 +445,72 @@
   </div>
 </header>
 
-<div class="subnav">
-  <div class="wrap wrap-wide">
+<div class="subnav shopbar">
+  <div class="wrap wrap-wide sb-top">
     <a class="tis-logo" href="tis.html" aria-label="TiS: Turnkey Industrial Solutions">
       <img class="full" src="assets/tis/tis-logo-white.png" alt="Turnkey Industrial Solutions" width="517" height="120">
       <img class="mark" src="assets/tis/tis-mark-white.png" alt="TiS" width="119" height="160">
       <span class="by">TiS by EL-SYS</span>
     </a>
-    <nav aria-label="TiS pages">
-      <a href="tis.html"><span class="l">Overview</span><span class="s">Overview</span></a>
-      <a href="3d-printing-kampala.html"><span class="l">3D printing</span><span class="s">3D print</span></a>
-      <a href="cnc-fabrication-uganda.html"><span class="l">CNC &amp; fabrication</span><span class="s">CNC</span></a>
-      <a href="industrial-parts-kampala.html" class="on" aria-current="page"><span class="l">Genuine parts</span><span class="s">Parts</span></a>
-      <a href="tis.html#shop"><span class="l">Shop parts</span><span class="s">Shop</span></a>
-      <a href="tis.html#custom"><span class="l">Custom design</span><span class="s">Design</span></a>
-    </nav>
+    <button class="order-btn" style="margin-left: auto" type="button" id="open-order" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg><span class="label">Order list</span><span class="count" id="order-count">0</span></button>
+  </div>
+  <div class="sb-nav">
+    <div class="wrap wrap-wide">
+      <nav aria-label="TiS pages">
+        <a href="tis.html"><span class="l">Overview</span><span class="s">Overview</span></a>
+        <a href="3d-printing-kampala.html"><span class="l">3D printing</span><span class="s">3D print</span></a>
+        <a href="cnc-fabrication-uganda.html"><span class="l">CNC &amp; fabrication</span><span class="s">CNC</span></a>
+        <a href="industrial-parts-kampala.html" class="on" aria-current="page"><span class="l">Shop Parts</span><span class="s">Shop</span></a>
+        <details class="cat-menu"><summary>Categories</summary><div class="menu"><a href="#shop" data-pick-cat="">All parts</a><a href="#shop" data-pick-cat="Fasteners &amp; fixings">Fasteners &amp; fixings</a><a href="#shop" data-pick-cat="Mechanical &amp; power transmission">Mechanical &amp; power transmission</a><a href="#shop" data-pick-cat="Electrical &amp; panel">Electrical &amp; panel</a><a href="#shop" data-pick-cat="Control &amp; automation">Control &amp; automation</a><a href="#shop" data-pick-cat="Pneumatics">Pneumatics</a><a href="#shop" data-pick-cat="Electronics &amp; prototyping">Electronics &amp; prototyping</a><a href="#shop" data-pick-cat="Tools &amp; consumables">Tools &amp; consumables</a></div></details>
+        <a href="#brands"><span class="l">Brands</span><span class="s">Brands</span></a>
+        <a href="tis.html#make"><span class="l">Quick Quote</span><span class="s">Quote</span></a>
+        <a href="https://wa.me/256701475685?text=Hello%20TiS%2C%20I%27m%20looking%20for%20this%20part%3A%20" target="_blank" rel="noopener"><span class="l">Request a Part</span><span class="s">Request</span></a>
+      </nav>
+    </div>
   </div>
 </div>
 
 <main>
-  <section class="dark hero">
-    <div class="wrap wrap-wide hero-grid">
+  <section class="dark hero shop-hero">
+    <div class="wrap wrap-wide">
       <div>
-        <div class="crumbs"><a href="index.html">EL-SYS</a> › <a href="tis.html">TiS</a> › Genuine parts</div>
+        <div class="crumbs"><a href="index.html">EL-SYS</a> › <a href="tis.html">TiS</a> › Shop Parts</div>
         <div class="eyebrow">Industrial parts supplier · Kampala</div>
-        <h1>Genuine industrial parts in Kampala</h1>
-        <p class="lead">Pneumatics, switchgear, drives, sensors, power supplies, bearings and fasteners from brands your machines were built with. Every branded item comes from certified suppliers or their authorised representatives, priced in UGX with clear stock status.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-amber" href="tis.html#shop">Browse the shop</a>
-          <a class="btn btn-ghost" href="https://wa.me/256701475685?text=Hello%20TiS%2C%20I%27m%20looking%20for%20this%20part%3A%20" target="_blank" rel="noopener">Request a part</a>
-        </div>
-        <ul class="trust">
-          <li>Genuine stock, no copies</li>
-          <li>Pay in UGX: MoMo or bank</li>
-          <li>Delivery in Kampala or upcountry</li>
-        </ul>
+        <h1>Genuine Industrial Parts in Kampala</h1>
+        <p class="lead">Genuine parts from certified suppliers or their authorised representatives, priced in UGX with clear stock status.</p>
       </div>
-      <aside class="facts-card">
-        <h2>Stock status, explained</h2>
-        <dl>
-          <div><dt>In stock · Kampala</dt><dd>Available now for collection or delivery</dd></div>
-          <div><dt>Local supplier · 2–5 days</dt><dd>Held by an authorised supplier in Uganda</dd></div>
-          <div><dt>Import order · 2–4 weeks</dt><dd>Ordered for you through authorised channels</dd></div>
-        </dl>
-      </aside>
+      <div class="art" aria-hidden="true"><img src="assets/tis/block3d.svg" alt="" width="341" height="305"></div>
     </div>
   </section>
 
-  <section>
+  <section class="shop-sec" id="shop" aria-label="Shop parts">
+    <div class="wrap wrap-wide shop-search">
+      <form class="big-search" role="search" action="#shop">
+        <div class="bs-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><label class="sr" for="q">Search parts</label><input id="q" type="search" placeholder="Search parts, brands, part numbers or SKUs..." autocomplete="off"></div>
+        <button type="submit" class="bs-btn">Search</button>
+      </form>
+      <div class="popular"><span>Popular:</span><button type="button" data-q="Festo">Festo pneumatics</button><button type="button" data-q="SKF">SKF bearings</button><button type="button" data-q="MCB">Schneider circuit breakers</button><button type="button" data-q="contactor">Schneider contactors</button><button type="button" data-q="V-belt">V-belts</button></div>
+    </div>
+    <div class="wrap wrap-wide shop-grid">
+      <details class="filters" id="filters" open>
+        <summary>Filter parts</summary>
+        <div class="f-body">
+          <div class="grp"><h2>Categories</h2><ul id="f-cats"></ul></div>
+          <div class="grp"><h2>Stock status</h2><div id="f-stock"></div></div>
+          <div class="grp"><h2>Brands</h2><div id="f-brands"></div></div>
+          <button type="button" class="f-clear" id="f-clear">Clear filters</button>
+        </div>
+      </details>
+      <div>
+        <div class="res-bar"><span id="result-count" aria-live="polite"></span><span class="rb-sep" aria-hidden="true"></span><label class="sort">Sort by: <select id="sort"><option value="rel">Relevance</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="az">Name: A to Z</option><option value="stock">In stock first</option></select></label></div>
+        <div class="products" id="products"></div>
+        <p class="note" style="margin-top: 16px">Prices in UGX incl. VAT are indicative and confirmed on your quote. All branded items are genuine stock from certified suppliers or their authorised representatives.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="brands">
     <div class="wrap">
       <div class="eyebrow">Categories and brands</div>
       <h2>What we supply</h2>
@@ -372,22 +522,6 @@
         <div class="card"><h3>Fasteners &amp; fixings</h3><p style="color: var(--muted); margin: 0">Grade 8.8 bolts, stainless nuts and Fischer anchors for concrete.</p></div>
         <div class="card"><h3>Electronics &amp; prototyping</h3><p style="color: var(--muted); margin: 0">Genuine Arduino and Espressif ESP32 boards, relay modules and component kits.</p></div>
       </div>
-    </div>
-  </section>
-
-  <section class="soft">
-    <div class="wrap">
-      <div class="eyebrow">From the shop</div>
-      <h2>Popular parts</h2>
-      <div class="gallery">
-        <figure><img src="assets/products/shop/pn-sy5120.jpg" alt="SMC SY5120 5/2 solenoid valve" width="800" height="800" loading="lazy"><figcaption>SMC SY5120 5/2 solenoid valve</figcaption></figure>
-        <figure><img src="assets/products/shop/pn-dsbc-32x100.jpg" alt="Festo DSBC ISO cylinder 32 × 100" width="800" height="800" loading="lazy"><figcaption>Festo DSBC ISO cylinder</figcaption></figure>
-        <figure><img src="assets/products/shop/pn-ac20.jpg" alt="SMC AC20 filter-regulator-lubricator" width="800" height="800" loading="lazy"><figcaption>SMC AC20 FRL unit</figcaption></figure>
-        <figure><img src="assets/products/shop/el-ct-18a-230.jpg" alt="Schneider TeSys D contactor LC1D18P7" width="800" height="800" loading="lazy"><figcaption>Schneider TeSys D contactor</figcaption></figure>
-        <figure><img src="assets/products/shop/ca-ndr-120-24.jpg" alt="Mean Well NDR-120-24 DIN rail power supply" width="800" height="800" loading="lazy"><figcaption>Mean Well NDR-120-24</figcaption></figure>
-        <figure><img src="assets/products/shop/mp-brg-6204-2rs.jpg" alt="SKF 6204-2RSH ball bearing" width="800" height="800" loading="lazy"><figcaption>SKF 6204-2RSH bearing</figcaption></figure>
-      </div>
-      <p style="margin-top: 20px"><a class="btn btn-blue" href="tis.html#shop">See all parts with prices</a></p>
     </div>
   </section>
 
@@ -457,10 +591,25 @@
   </div>
 </footer>
 
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div class="shade" data-close></div>
+  <div class="panel">
+    <header><h3 id="drawer-title" style="margin: 0">Your order list</h3><button class="x" type="button" data-close aria-label="Close order list">✕</button></header>
+    <div class="list" id="order-lines"></div>
+    <footer>
+      <div style="display: flex; justify-content: space-between; font-weight: 700"><span>Indicative total</span><span id="order-total">UGX 0</span></div>
+      <p class="note">Final prices and delivery are confirmed on your quote.</p>
+      <label for="o-name" class="sr">Your name</label><input id="o-name" placeholder="Your name" autocomplete="name">
+      <button class="btn btn-wa" type="button" id="send-order">Request quote on WhatsApp</button>
+    </footer>
+  </div>
+</div>
+
 <a class="wa-float" href="https://wa.me/256701475685?text=Hello%20EL-SYS%2FTiS%2C%20" target="_blank" rel="noopener" aria-label="Chat with TiS on WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.1 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.6-8.4z"/></svg>
 </a>
 
 <script src="assets/js/page.js?v=2"></script>
+<script src="assets/js/shop.js?v=2"></script>
 </body>
 </html>

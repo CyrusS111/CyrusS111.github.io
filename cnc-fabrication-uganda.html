@@ -250,6 +250,43 @@
     .subnav { transition: top .25s ease; }
     body.head-up .subnav { top: 0; }
   }
+  /* CNC hero: blueprint scheme with the glowing spindle drawing (assets/tis/cnc3d.svg) */
+  .hero.bp { position: relative; overflow: hidden; padding: 64px 0 72px;
+    background:
+      radial-gradient(ellipse at 76% 50%, rgba(47,127,193,.22), transparent 55%),
+      repeating-linear-gradient(0deg, rgba(111,184,238,.11) 0 1px, transparent 1px 160px),
+      repeating-linear-gradient(90deg, rgba(111,184,238,.11) 0 1px, transparent 1px 160px),
+      repeating-linear-gradient(0deg, rgba(111,184,238,.05) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(90deg, rgba(111,184,238,.05) 0 1px, transparent 1px 40px),
+      linear-gradient(160deg, #0B1B30 0%, #0A1626 55%, #0D2238 100%); }
+  .hero.bp .hero-grid { gap: 24px; min-height: clamp(400px, 34vw, 700px); }
+  @media (min-width: 960px) { .hero.bp .hero-grid { grid-template-columns: 1.3fr 1fr; } }
+  /* tint behind the text for legibility */
+  .hero.bp::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: rgba(5,14,27,.55); }
+  @media (min-width: 960px) { .hero.bp::before { background: linear-gradient(90deg, rgba(5,14,27,.88) 0%, rgba(5,14,27,.80) 30%, rgba(5,14,27,.55) 45%, rgba(5,14,27,.18) 56%, rgba(5,14,27,0) 64%); } }
+  .hero.bp .hero-copy { position: relative; z-index: 1; }
+  .hero.bp .hero-art { position: relative; z-index: 1; }
+  .hero.bp .eyebrow { color: #4FB0F0; font-size: clamp(.95rem, 1vw, 1.3rem); letter-spacing: .1em; }
+  .hero.bp .eyebrow::before { width: 8px; height: 8px; border-radius: 50%; background: #4FB0F0; margin-right: 10px; }
+  .hero.bp h1 { font-family: "Inter", system-ui, sans-serif; font-weight: 700; letter-spacing: -.03em; line-height: 1.06; font-size: clamp(2.5rem, 3.75vw, 4.8rem); max-width: 15ch; margin: .25em 0 .45em; }
+  .hero.bp h1 .hl { color: #3DB5F5; }
+  .hero.bp h1 br { display: none; }
+  @media (min-width: 960px) { .hero.bp h1 { max-width: none; white-space: nowrap; } .hero.bp h1 br { display: inline; } }
+  .hero.bp .lead { color: rgba(255,255,255,.86); font-size: clamp(1.05rem, 1.15vw, 1.45rem); max-width: 34em; }
+  .hero.bp .hero-ctas { margin: 30px 0 0; }
+  .hero-art { justify-self: end; width: min(660px, 100%); margin-right: -2vw; }
+  .hero-art img { display: block; width: 100%; height: auto; }
+  @media (max-width: 959px) { .hero.bp .hero-art { position: absolute; z-index: 0; right: -150px; top: 0; width: 420px; opacity: .3; pointer-events: none; } }
+  .hero.bp .crumbs { position: relative; z-index: 1; color: rgba(255,255,255,.72); font-size: clamp(.85rem, .85vw, 1.05rem); margin-bottom: 18px; }
+  .hero.bp .crumbs a { color: rgba(255,255,255,.85); text-decoration: none; } .hero.bp .crumbs a:hover { color: var(--amber); }
+  /* Made-locally strip under the hero */
+  .local { padding: 40px 0; background: #fff; border-bottom: 1px solid var(--line); }
+  .local-grid { display: grid; gap: 24px 40px; align-items: center; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .local-grid { grid-template-columns: minmax(260px, 420px) 1fr; } }
+  .local figure { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+  .local figure img { display: block; width: 100%; height: auto; }
+  .local .cap { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: clamp(1.2rem, 1.6vw, 1.6rem); color: var(--ink); margin: 0 0 16px; }
+  .local .trust { color: var(--muted); }
   /* Service pages */
   .crumbs { font-size: .85rem; color: rgba(255,255,255,.75); margin-bottom: 14px; }
   .crumbs a { color: rgba(255,255,255,.9); }
@@ -324,35 +361,40 @@
       <a href="tis.html"><span class="l">Overview</span><span class="s">Overview</span></a>
       <a href="3d-printing-kampala.html"><span class="l">3D printing</span><span class="s">3D print</span></a>
       <a href="cnc-fabrication-uganda.html" class="on" aria-current="page"><span class="l">CNC &amp; fabrication</span><span class="s">CNC</span></a>
-      <a href="industrial-parts-kampala.html"><span class="l">Genuine parts</span><span class="s">Parts</span></a>
-      <a href="tis.html#shop"><span class="l">Shop parts</span><span class="s">Shop</span></a>
+      <a href="industrial-parts-kampala.html"><span class="l">Shop Parts</span><span class="s">Shop</span></a>
       <a href="tis.html#custom"><span class="l">Custom design</span><span class="s">Design</span></a>
     </nav>
   </div>
 </div>
 
 <main>
-  <section class="dark hero">
+  <section class="dark hero bp">
     <div class="wrap wrap-wide hero-grid">
-      <div>
+      <div class="hero-copy">
         <div class="crumbs"><a href="index.html">EL-SYS</a> › <a href="tis.html">TiS</a> › CNC &amp; fabrication</div>
         <div class="eyebrow">CNC machining &amp; fabrication · Uganda</div>
-        <h1>CNC machining and fabrication in Uganda, from your drawing or a broken part</h1>
-        <p class="lead">Send a CAD file, a drawing or a photo of the worn part. We quote it, make it in a verified local workshop, check it against your drawing or machine, and deliver. No import wait for parts that can be made here.</p>
+        <h1><span class="hl">CNC machining</span> and<br> <span class="hl">fabrication</span> in Uganda,<br> from your drawing<br> or a broken part</h1>
+        <p class="lead">Send a CAD file, drawing or photo of the worn part. We quote it, make it in a verified local workshop, check it against your drawing, and deliver.</p>
         <div class="hero-ctas">
           <a class="btn btn-amber" href="https://wa.me/256701475685?text=Hello%20TiS%2C%20I%20need%20a%20part%20machined%20or%20fabricated.%20Details%3A%20" target="_blank" rel="noopener">Get a fabrication quote</a>
           <a class="btn btn-ghost" href="#processes">See processes</a>
         </div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><img src="assets/tis/cnc3d.svg" alt="" width="600" height="680"></div>
+    </div>
+  </section>
+
+  <section class="local" aria-label="Made locally">
+    <div class="wrap wrap-wide local-grid">
+      <figure><img loading="lazy" src="assets/illustrations/tis-made-in-uganda.webp" alt="A factory manager photographs a broken gear and a machinist makes a new one on a local CNC machine" width="1024" height="765"></figure>
+      <div>
+        <p class="cap">Broken part in the morning, replacement made locally, not imported.</p>
         <ul class="trust">
           <li>Fixed price and delivery date first</li>
           <li>Every part checked before delivery</li>
           <li>NDA on request</li>
         </ul>
       </div>
-      <figure>
-        <img src="assets/illustrations/tis-made-in-uganda.webp" alt="A factory manager photographs a broken gear and a machinist makes a new one on a local CNC machine" width="1024" height="765">
-        <figcaption>Broken part in the morning, replacement made locally, not imported.</figcaption>
-      </figure>
     </div>
   </section>
 
