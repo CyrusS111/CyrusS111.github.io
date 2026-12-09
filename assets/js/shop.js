@@ -50,6 +50,8 @@ var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 // ---------------- Order list ----------------
 var order = {};
 try { order = JSON.parse(localStorage.getItem('tis-order') || '{}'); } catch (e) { order = {}; }
+// Keep only real part numbers with whole-number quantities (1 to 9999), whatever was saved on the device
+(function () { var c = {}; if (order && typeof order === 'object') Object.keys(order).forEach(function (k) { var n = parseInt(order[k], 10); if (P.some(function (p) { return p.sku === k; }) && n > 0) c[k] = Math.min(n, 9999); }); order = c; })();
 var save = function () { try { localStorage.setItem('tis-order', JSON.stringify(order)); } catch (e) {} };
 var bySku = function (s) { return P.filter(function (p) { return p.sku === s; })[0]; };
 function renderOrder() {
@@ -73,7 +75,7 @@ if (drawer && $('open-order')) {
     var d = e.target.closest('[data-del]'); if (d) { delete order[d.getAttribute('data-del')]; save(); renderOrder(); }
   });
   drawer.addEventListener('change', function (e) {
-    var q = e.target.getAttribute('data-qty'); if (q) { order[q] = Math.max(1, parseInt(e.target.value, 10) || 1); save(); renderOrder(); }
+    var q = e.target.getAttribute('data-qty'); if (q) { order[q] = Math.min(9999, Math.max(1, parseInt(e.target.value, 10) || 1)); save(); renderOrder(); }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') drawer.classList.remove('open'); });
   $('send-order').addEventListener('click', function () {
@@ -143,7 +145,7 @@ document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-add]');
   if (b) {
     var s = b.getAttribute('data-add'), qty = Math.max(1, parseInt($('qty-' + s).value, 10) || 1);
-    order[s] = (order[s] || 0) + qty; save(); renderOrder();
+    order[s] = Math.min(9999, (order[s] || 0) + qty); save(); renderOrder();
     var lbl = b.querySelector('span'); lbl.textContent = 'Added ✓'; setTimeout(function () { lbl.textContent = 'Add to Cart'; }, 1200);
   }
 });
