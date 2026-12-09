@@ -135,9 +135,9 @@ function toShop() { var s = $('shop'); if (s && s.getBoundingClientRect().top > 
 
 document.addEventListener('click', function (e) {
   var c = e.target.closest('[data-cat]');
-  if (c) { state.cat = c.getAttribute('data-cat'); render(); return; }
+  if (c) { state.cat = c.getAttribute('data-cat'); state.q = ''; if (qEl) qEl.value = ''; render(); return; }
   var pc = e.target.closest('[data-pick-cat]');
-  if (pc) { e.preventDefault(); state.cat = pc.getAttribute('data-pick-cat'); render(); var d = pc.closest('details'); if (d) d.open = false; toShop(); return; }
+  if (pc) { e.preventDefault(); state.cat = pc.getAttribute('data-pick-cat'); state.q = ''; if (qEl) qEl.value = ''; render(); var d = pc.closest('details'); if (d) d.open = false; toShop(); return; }
   var pq = e.target.closest('[data-q]');
   if (pq && qEl) { qEl.value = pq.getAttribute('data-q'); state.q = qEl.value; state.cat = ''; renderFilters(); renderProducts(); return; }
   var b = e.target.closest('[data-add]');
