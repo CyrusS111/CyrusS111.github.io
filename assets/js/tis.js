@@ -178,3 +178,13 @@ document.getElementById('design-form').addEventListener('submit', function (e) {
 
 renderCats(); renderProducts(); renderOrder();
 })();
+
+// Hide the floating WhatsApp button while the hero is on screen (the hero stays white and blue only, as on the homepage).
+(function () {
+  var fb = document.querySelector('.wa-float'), hero = document.querySelector('.hero');
+  if (!fb || !hero) return;
+  function upd() { fb.classList.toggle('away', hero.getBoundingClientRect().bottom > window.innerHeight * 0.35); }
+  window.addEventListener('scroll', upd, { passive: true });
+  window.addEventListener('resize', upd);
+  upd();
+})();
