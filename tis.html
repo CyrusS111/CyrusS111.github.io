@@ -113,6 +113,36 @@
   .subnav .order-btn .count { background: rgba(255,255,255,.14); color: #fff; }
   @media (max-width: 900px) { .tis-logo .full { display: none; } .tis-logo .mark { display: block; } }
   @media (max-width: 560px) { .order-btn .label { display: none; } .subnav .wrap { gap: 10px; } }
+  /* ---------- Two-row TiS bar (same as the Shop Parts page) ---------- */
+  .shopbar { background: #0A1A2E; }
+  .shopbar .tis-logo { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+  .shopbar .tis-logo .tl-row { display: flex; align-items: center; gap: 9px; }
+  .shopbar .tis-logo .tl-mark { height: 34px; width: auto; display: block; }
+  .shopbar .tis-logo .tl-words { height: 19px; width: auto; display: block; }
+  .shopbar .tis-logo .by { font-size: 7px; letter-spacing: .16em; margin: 4px 0 0 1px; text-align: left; color: #7F97AE; }
+  @media (max-width: 900px) { .shopbar .tis-logo .tl-words { display: none; } }
+  .shopbar .sb-top { gap: 22px; min-height: 76px; }
+  .sb-nav { border-top: 1px solid rgba(111,184,238,.14); }
+  .sb-nav .wrap { justify-content: center; min-height: 0; }
+  .sb-nav nav { flex: 0 1 auto; align-items: stretch; overflow: visible; }
+  .sb-nav nav a, .cat-menu summary { min-height: 52px; }
+  .cat-menu { position: relative; display: flex; }
+  .cat-menu summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; color: #AFC3D8; font-weight: 600; font-size: .95rem; cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; }
+  .cat-menu summary::-webkit-details-marker { display: none; }
+  .cat-menu summary::after { content: ""; border: 5px solid transparent; border-top-color: currentColor; margin-top: 5px; }
+  .cat-menu summary:hover, .cat-menu[open] summary { color: #fff; background: rgba(255,255,255,.06); }
+  .cat-menu .menu { position: absolute; top: 100%; left: 0; z-index: 30; min-width: 270px; padding: 8px; background: #fff; border-radius: 10px; box-shadow: 0 18px 40px rgba(0,0,0,.3); }
+  .cat-menu .menu a { display: block; min-height: 0; padding: 9px 12px; border: 0; border-radius: 6px; color: var(--ink); font-size: .95rem; font-weight: 500; }
+  .cat-menu .menu a:hover, .cat-menu .menu a[aria-current="true"] { background: var(--blue-tint); color: var(--blue-dark); }
+  @media (min-width: 1100px) { .sb-nav nav a, .cat-menu summary { font-size: clamp(.95rem, .85vw, 1.1rem); padding: 0 clamp(12px, .8vw, 16px); } .sb-search input { font-size: clamp(1rem, .85vw, 1.1rem); } }
+  @media (max-width: 900px) {
+    .shopbar { position: relative; top: auto; }
+    .shopbar .sb-top { flex-wrap: wrap; min-height: 0; padding-top: 10px; padding-bottom: 10px; gap: 10px; }
+    .sb-nav .wrap { justify-content: flex-start; padding-top: 8px; padding-bottom: 8px; }
+    .sb-nav nav { flex-wrap: wrap; gap: 4px; }
+    .cat-menu summary { min-height: 34px; padding: 0 10px; font-size: .88rem; border-radius: 6px; border-bottom-width: 2px; background: rgba(255,255,255,.06); }
+  }
+
 
   /* Hero: blueprint scheme with a slowly rotating gear */
   .hero { position: relative; overflow: hidden; padding: 72px 0 80px;
@@ -338,25 +368,26 @@
   </div>
 </header>
 
-<div class="subnav">
-  <div class="wrap wrap-wide">
+<div class="subnav shopbar">
+  <div class="wrap wrap-wide sb-top">
     <a class="tis-logo" href="#overview" aria-label="Turnkey Industrial Solutions (TiS)">
-      <img class="full" src="assets/tis/tis-logo-white.png" alt="Turnkey Industrial Solutions" width="517" height="120">
-      <img class="mark" src="assets/tis/tis-mark-white.png" alt="TiS" width="119" height="160">
+      <span class="tl-row"><img class="tl-mark" src="assets/tis/tis-mark-crop-white.png" alt="" width="78" height="107"><img class="tl-words" src="assets/tis/tis-words-white.png" alt="Turnkey Industrial Solutions" width="392" height="76"></span>
       <span class="by">TiS by EL-SYS</span>
     </a>
-    <nav aria-label="TiS sections">
-      <a href="#overview" class="on"><span class="l">Overview</span><span class="s">Overview</span></a>
-      <a href="3d-printing-kampala.html"><span class="l">3D printing</span><span class="s">3D print</span></a>
-      <a href="cnc-fabrication-uganda.html"><span class="l">CNC &amp; fabrication</span><span class="s">CNC</span></a>
-      <a href="#make"><span class="l">Make it</span><span class="s">Make it</span></a>
-      <a href="industrial-parts-kampala.html"><span class="l">Shop Parts</span><span class="s">Shop</span></a>
-      <a href="#custom"><span class="l">Custom design</span><span class="s">Design</span></a>
-    </nav>
-    <button class="order-btn" type="button" id="open-order" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>
-      <span class="label">Order list</span><span class="count" id="order-count">0</span>
-    </button>
+  </div>
+  <div class="sb-nav">
+    <div class="wrap wrap-wide">
+      <nav aria-label="TiS pages">
+        <a href="#overview" class="on"><span class="l">Overview</span><span class="s">Overview</span></a>
+        <a href="3d-printing-kampala.html"><span class="l">3D printing</span><span class="s">3D print</span></a>
+        <a href="cnc-fabrication-uganda.html"><span class="l">CNC &amp; fabrication</span><span class="s">CNC</span></a>
+        <a href="industrial-parts-kampala.html"><span class="l">Shop Parts</span><span class="s">Shop</span></a>
+        <details class="cat-menu"><summary>Categories</summary><div class="menu"><a href="industrial-parts-kampala.html#shop">All parts</a><a href="industrial-parts-kampala.html#cat=Fasteners%20%26%20fixings">Fasteners &amp; fixings</a><a href="industrial-parts-kampala.html#cat=Mechanical%20%26%20power%20transmission">Mechanical &amp; power transmission</a><a href="industrial-parts-kampala.html#cat=Electrical%20%26%20panel">Electrical &amp; panel</a><a href="industrial-parts-kampala.html#cat=Control%20%26%20automation">Control &amp; automation</a><a href="industrial-parts-kampala.html#cat=Pneumatics">Pneumatics</a><a href="industrial-parts-kampala.html#cat=Electronics%20%26%20prototyping">Electronics &amp; prototyping</a><a href="industrial-parts-kampala.html#cat=Tools%20%26%20consumables">Tools &amp; consumables</a></div></details>
+        <a href="industrial-parts-kampala.html#brands"><span class="l">Brands</span><span class="s">Brands</span></a>
+        <a href="#make"><span class="l">Quick Quote</span><span class="s">Quote</span></a>
+        <a href="https://wa.me/256701475685?text=Hello%20TiS%2C%20I%27m%20looking%20for%20this%20part%3A%20" target="_blank" rel="noopener"><span class="l">Request a Part</span><span class="s">Request</span></a>
+      </nav>
+    </div>
   </div>
 </div>
 
@@ -610,25 +641,10 @@
 </footer>
 
 <!-- Order list drawer -->
-<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-  <div class="shade" data-close></div>
-  <div class="panel">
-    <header><h3 id="drawer-title" style="margin: 0">Your order list</h3><button class="x" type="button" data-close aria-label="Close order list">✕</button></header>
-    <div class="list" id="order-lines"></div>
-    <footer>
-      <div style="display: flex; justify-content: space-between; font-weight: 700"><span>Indicative total</span><span id="order-total">UGX 0</span></div>
-      <p class="note">Final prices and delivery are confirmed on your quote.</p>
-      <label for="o-name" class="sr">Your name</label><input id="o-name" placeholder="Your name" autocomplete="name">
-      <button class="btn btn-wa" type="button" id="send-order">Request quote on WhatsApp</button>
-    </footer>
-  </div>
-</div>
-
 <a class="wa-float" href="https://wa.me/256701475685?text=Hello%20EL-SYS%2FTiS%2C%20" target="_blank" rel="noopener" aria-label="Chat with TiS on WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.1 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.6-8.4z"/></svg>
 </a>
 
-<script src="assets/js/shop.js?v=3"></script>
-<script src="assets/js/tis.js?v=4"></script>
+<script src="assets/js/tis.js?v=5"></script>
 </body>
 </html>

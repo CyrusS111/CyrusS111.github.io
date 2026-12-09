@@ -78,3 +78,6 @@ document.getElementById('design-form').addEventListener('submit', function (e) {
   window.addEventListener('resize', upd);
   upd();
 })();
+
+// Categories menu in the TiS bar: close it when clicking elsewhere
+document.addEventListener('click', function (e) { var d = document.querySelector('.cat-menu[open]'); if (d && !d.contains(e.target)) d.open = false; });

@@ -160,6 +160,9 @@ if (qEl) {
 $('f-clear').addEventListener('click', function () { state = { cat: '', stock: [], brands: [], q: '' }; if (qEl) qEl.value = ''; render(); });
 // Close the Categories menu when clicking elsewhere
 document.addEventListener('click', function (e) { var d = document.querySelector('.cat-menu[open]'); if (d && !d.contains(e.target)) d.open = false; });
+// Links from the other TiS pages: industrial-parts-kampala.html#cat=Pneumatics
+var hm = /^#cat=(.+)$/.exec(location.hash);
+if (hm) { var hc = decodeURIComponent(hm[1]); if (CATS.indexOf(hc) >= 0) { state.cat = hc; setTimeout(function () { $('shop').scrollIntoView(); }, 0); } }
 // Phones: start with the filter panel folded
 if (window.innerWidth < 980 && $('filters')) $('filters').open = false;
 render();
