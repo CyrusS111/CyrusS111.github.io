@@ -12,10 +12,12 @@ nav.addEventListener('click', function (e) {
 });
 
 // Hide the floating WhatsApp button while the contact form is on screen (the form has its own WhatsApp button).
-var floatBtn = document.querySelector('.wa-float'), quoteForm = document.getElementById('quote');
+// Also hidden while the top (hero) section is on screen, which stays white and blue only.
+var floatBtn = document.querySelector('.wa-float'), quoteForm = document.getElementById('quote'), hero = document.querySelector('.hero');
 function updateFloat() {
   var r = quoteForm.getBoundingClientRect();
-  floatBtn.classList.toggle('away', r.top < window.innerHeight - 80 && r.bottom > 80);
+  var inHero = hero && hero.getBoundingClientRect().bottom > window.innerHeight * 0.35;
+  floatBtn.classList.toggle('away', inHero || (r.top < window.innerHeight - 80 && r.bottom > 80));
 }
 window.addEventListener('scroll', updateFloat, { passive: true });
 window.addEventListener('resize', updateFloat);
