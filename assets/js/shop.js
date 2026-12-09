@@ -61,7 +61,7 @@ function renderOrder() {
   if (!$('order-lines')) return;
   $('order-lines').innerHTML = skus.length ? skus.map(function (s) {
     var p = bySku(s);
-    return '<div class="line"><div><b>' + esc(p.name) + '</b><div class="note">' + fmt(p.price) + ' / ' + p.unit + '</div></div>' +
+    return '<div class="line"><div><b>' + esc(p.name) + '</b><div class="note">' + fmt(p.price) + ' / ' + esc(p.unit) + '</div></div>' +
       '<input type="number" min="1" value="' + order[s] + '" data-qty="' + esc(s) + '" aria-label="Quantity of ' + esc(p.name) + '">' +
       '<button class="x" type="button" data-del="' + esc(s) + '" aria-label="Remove ' + esc(p.name) + '">✕</button></div>';
   }).join('') : '<p class="empty">Your list is empty. Add parts from the shop.</p>';
@@ -123,11 +123,11 @@ function renderProducts() {
   $('result-count').textContent = list.length ? 'Showing 1–' + list.length + ' of ' + list.length + (list.length === 1 ? ' part' : ' parts') + (state.cat ? ' in ' + state.cat : '') : 'No parts found';
   [].forEach.call(document.querySelectorAll('[data-q]'), function (b) { b.setAttribute('aria-pressed', state.q && b.getAttribute('data-q').toLowerCase() === state.q.toLowerCase() ? 'true' : 'false'); });
   prodEl.innerHTML = list.length ? list.map(function (p) {
-    return '<article class="prod"><div class="ph"><img src="assets/products/shop/' + p.img + '.jpg" alt="' + esc(p.name) + '" width="800" height="800" loading="lazy"></div><div class="body">' +
+    return '<article class="prod"><div class="ph"><img src="assets/products/shop/' + esc(p.img) + '.jpg" alt="' + esc(p.name) + '" width="800" height="800" loading="lazy"></div><div class="body">' +
       '<span class="brand">' + esc(p.brand ? (p.brand === 'Schneider' ? 'Schneider Electric' : p.brand) : 'Standard part') + '</span>' +
       '<h3 title="' + esc(p.spec) + '">' + esc(p.name) + '</h3>' +
-      '<span class="stock ' + p.s + '">' + (p.s === 'k' ? CHECK : '') + S[p.s] + '</span>' +
-      '<div class="price">' + fmt(p.price) + (p.unit !== 'piece' ? ' <small>/ ' + p.unit + '</small>' : '') + '</div>' +
+      '<span class="stock ' + esc(p.s) + '">' + (p.s === 'k' ? CHECK : '') + S[p.s] + '</span>' +
+      '<div class="price">' + fmt(p.price) + (p.unit !== 'piece' ? ' <small>/ ' + esc(p.unit) + '</small>' : '') + '</div>' +
       '<div class="add"><button type="button" class="btn-cart" data-add="' + esc(p.sku) + '">' + CART + '<span>Add to Cart</span></button>' +
       '<label class="qty"><span>Qty</span><input id="qty-' + esc(p.sku) + '" type="number" min="1" value="1" aria-label="Quantity of ' + esc(p.name) + '"></label></div></div></article>';
   }).join('') : '<div class="empty">No parts match. Try another word, or <a href="' + WA + encodeURIComponent('Hello TiS, I am looking for this part: ') + '" target="_blank" rel="noopener">request the part on WhatsApp</a>.</div>';
