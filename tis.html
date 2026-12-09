@@ -71,14 +71,17 @@
   .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; position: relative; font-family: "Source Sans 3", system-ui, sans-serif; font-size: 17px; }
   .nav .logo img { height: 40px; width: auto; }
   .nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 1100px) { .nav ul { margin-right: 6vw; } .nav ul a, .nav-wa { font-size: clamp(1rem, .95vw, 1.2rem); } .nav .logo img { height: 44px; } }
   .nav ul a { text-decoration: none; color: #142233; font-weight: 600; }
   .nav ul a[aria-current] { color: var(--elsys-blue); }
   .nav ul a:hover, .nav ul a:active, .nav ul a:focus-visible { color: #F2A93B; }
-  .wrap-wide { max-width: 1400px; padding: 0 clamp(20px, 5vw, 64px); }
-  .nav-wa { display: inline-flex; align-items: center; gap: 8px; color: #142233; font-weight: 600; text-decoration: none; position: relative; padding-left: 20px; }
-  .nav-wa::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 26px; transform: translateY(-50%); background: #C5D0DB; }
+  .wrap-wide { max-width: 1552px; padding: 0 clamp(20px, 5vw, 64px); }
+  .nav .logo { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
+  .logo-tag { border-left: 1px solid #C5D0DB; padding: 2px 0 2px 14px; font-size: .8rem; line-height: 1.25; letter-spacing: .05em; text-transform: uppercase; color: #3A5068; font-weight: 400; }
+  @media (max-width: 560px) { .logo-tag { display: none; } }
+  .nav-wa { display: inline-flex; align-items: center; gap: 8px; color: #142233; font-weight: 600; text-decoration: none; padding: 7px 14px; border: 1px solid #D3DBE4; border-radius: 8px; background: #fff; box-shadow: 0 1px 2px rgba(20,34,51,.06); }
   .nav-wa svg { width: 20px; height: 20px; flex: none; }
-  .nav-wa:hover, .nav-wa:active, .nav-wa:focus-visible { color: #F2A93B; }
+  .nav-wa:hover, .nav-wa:active, .nav-wa:focus-visible { color: #F2A93B; border-color: #F2A93B; }
   .menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; place-items: center; }
   .menu-btn svg { width: 24px; height: 24px; }
   @media (max-width: 860px) {
@@ -89,7 +92,7 @@
     .nav ul a { display: block; padding: 14px 4px; border-bottom: 1px solid var(--line); }
     .nav ul li:last-child a { border-bottom: 0; }
   }
-  @media (max-width: 420px) { .nav-wa span { display: none; } .nav-wa { padding-left: 14px; } }
+  @media (max-width: 420px) { .nav-wa span { display: none; } .nav-wa { padding: 8px 10px; } }
 
   /* TiS sub-navigation */
   .subnav { position: sticky; top: 68px; z-index: 25; background: #0A1A2E; border-bottom: 1px solid rgba(111,184,238,.18); }
@@ -318,7 +321,7 @@
 
 <header>
   <div class="wrap wrap-wide nav">
-    <a class="logo" href="index.html" aria-label="EL-SYS home"><img src="assets/logo-blue.svg" alt="EL-SYS Controls &amp; Engineering Ltd" width="227" height="100"></a>
+    <a class="logo" href="index.html" aria-label="EL-SYS home"><img src="assets/logo-blue.svg" alt="EL-SYS Controls &amp; Engineering Ltd" width="227" height="100"><span class="logo-tag">Controls &amp;<br>Engineering</span></a>
     <ul id="site-nav">
       <li><a href="index.html#services">Services</a></li>
       <li><a href="tis.html" aria-current="page">TiS: Parts &amp; Fabrication</a></li>
