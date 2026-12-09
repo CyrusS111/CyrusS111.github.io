@@ -71,13 +71,16 @@
   .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
   .nav .logo img { height: 40px; width: auto; }
   .nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 1100px) { .nav ul { margin-right: 6vw; } .nav ul a, .nav-wa { font-size: clamp(1rem, .95vw, 1.2rem); } .nav .logo img { height: 44px; } }
   .nav ul a { text-decoration: none; color: var(--ink); font-weight: 600; }
   .nav ul a:hover, .nav ul a:active, .nav ul a:focus-visible { color: var(--amber); }
-  .wrap-wide { max-width: 1400px; padding: 0 clamp(20px, 5vw, 64px); }
-  .nav-wa { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; text-decoration: none; position: relative; padding-left: 20px; }
-  .nav-wa::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 26px; transform: translateY(-50%); background: #C5D0DB; }
+  .wrap-wide { max-width: 1552px; padding: 0 clamp(20px, 5vw, 64px); }
+  .nav .logo { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
+  .logo-tag { border-left: 1px solid #C5D0DB; padding: 2px 0 2px 14px; font-size: .8rem; line-height: 1.25; letter-spacing: .05em; text-transform: uppercase; color: #3A5068; font-weight: 400; }
+  @media (max-width: 560px) { .logo-tag { display: none; } }
+  .nav-wa { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; text-decoration: none; padding: 7px 14px; border: 1px solid #D3DBE4; border-radius: 8px; background: #fff; box-shadow: 0 1px 2px rgba(20,34,51,.06); }
   .nav-wa svg { width: 20px; height: 20px; flex: none; }
-  .nav-wa:hover, .nav-wa:active, .nav-wa:focus-visible { color: var(--amber); }
+  .nav-wa:hover, .nav-wa:active, .nav-wa:focus-visible { color: var(--amber); border-color: var(--amber); }
   .nav { position: relative; }
   .menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); cursor: pointer; place-items: center; }
   .menu-btn svg { width: 24px; height: 24px; }
@@ -89,19 +92,23 @@
     .nav ul a { display: block; padding: 14px 4px; border-bottom: 1px solid var(--line); font-size: 1.05rem; }
     .nav ul li:last-child a { border-bottom: 0; }
   }
-  @media (max-width: 420px) { .nav-wa span { display: none; } .nav-wa { padding-left: 14px; } }
+  @media (max-width: 420px) { .nav-wa span { display: none; } .nav-wa { padding: 8px 10px; } }
 
   /* Hero */
-  .hero { background: linear-gradient(rgba(6,22,38,.78), rgba(6,22,38,.78)), url("assets/illustrations/hero-bg-acb-900.webp") 38% center / cover no-repeat, #061626; color: #fff; padding: 56px 0; position: relative; overflow: hidden; }
-  @media (min-width: 900px) { .hero { background-image: linear-gradient(90deg, rgba(6,22,38,.96) 0%, rgba(6,22,38,.90) 35%, rgba(6,22,38,.55) 60%, rgba(6,22,38,.15) 85%, rgba(6,22,38,0) 100%), url("assets/illustrations/hero-bg-acb.webp"); background-position: center, 70% center; } }
+  .hero { background: linear-gradient(rgba(9,26,46,.82), rgba(9,26,46,.82)), url("assets/illustrations/hero-panel-1000.webp") 62% center / cover no-repeat, #0B1D33; color: #fff; padding: 56px 0; position: relative; overflow: hidden; }
+  @media (min-width: 900px) { .hero { background-image: linear-gradient(90deg, rgba(9,26,46,.97) 0%, rgba(9,26,46,.93) 16%, rgba(9,26,46,.80) 34%, rgba(9,26,46,.55) 47%, rgba(9,26,46,.24) 56%, rgba(9,26,46,.08) 64%, rgba(9,26,46,.04) 100%), url("assets/illustrations/hero-panel.webp"); background-position: center, center; } }
   .hero h1, .hero p.lead { text-shadow: 0 2px 14px rgba(0,0,0,.45); }
   .hero .wrap { position: relative; z-index: 1; }
-  .hero .eyebrow { color: #fff; letter-spacing: .14em; }
+  .hero .eyebrow { color: #3D8BEA; font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 600; font-size: clamp(.85rem, .86vw, 1.15rem); letter-spacing: .06em; display: flex; align-items: center; gap: 10px; }
+  .hero .eyebrow::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #3D8BEA; flex: none; }
   .hero p.lead { color: #fff; }
-  .hero-wide { max-width: 1400px; padding: 0 clamp(20px, 5vw, 64px); min-height: clamp(420px, 68vh, 640px); display: flex; flex-direction: column; justify-content: center; }
-  .hero h1 { font-size: clamp(2.5rem, 6.2vw, 5rem); line-height: 1.05; max-width: 15ch; margin: .1em 0 .35em; }
-  .hero .lead { font-size: clamp(1.1rem, 1.6vw, 1.35rem); max-width: 620px; }
-  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 0; }
+  .hero-wide { max-width: 1552px; position: relative; padding: 2vw clamp(20px, 5vw, 64px) 0; min-height: max(380px, calc(38.8vw - 112px)); display: flex; flex-direction: column; justify-content: center; }
+  .hero h1 { font-size: clamp(2.5rem, 4.45vw, 5.8rem); line-height: 1.08; max-width: 15ch; margin: .12em 0 .22em; }
+  .hero .lead { font-size: clamp(1.05rem, 1.2vw, 1.55rem); line-height: 1.55; max-width: 28em; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+  @media (min-width: 900px) { .hero-ctas { position: absolute; left: clamp(20px, 5vw, 64px); bottom: clamp(0px, 1.2vw, 24px); margin: 0; } }
+  .hero .btn-hero { padding: 7px 14px; font-size: .85rem; gap: .4em; }
+  .hero .btn-hero svg { width: 14px; height: 14px; }
   .btn-hero { background: #2F7FC1; color: #fff; }
   .btn-hero:hover, .btn-hero:active, .btn-hero:focus-visible { background: var(--amber); color: var(--ink); }
   .btn-hero { transition: background .15s, color .15s; }
@@ -280,7 +287,7 @@
 
 <header>
   <div class="wrap wrap-wide nav">
-    <a class="logo" href="#top" aria-label="EL-SYS home"><img src="assets/logo-blue.svg" alt="EL-SYS Controls &amp; Engineering Ltd" width="227" height="100"></a>
+    <a class="logo" href="#top" aria-label="EL-SYS home"><img src="assets/logo-blue.svg" alt="EL-SYS Controls &amp; Engineering Ltd" width="227" height="100"><span class="logo-tag">Controls &amp;<br>Engineering</span></a>
     <ul id="site-nav">
       <li><a href="#services">Services</a></li>
       <li><a href="tis.html">TiS: Parts &amp; Fabrication</a></li>
@@ -304,7 +311,7 @@
     <div class="wrap hero-wide">
       <div class="eyebrow">Controls &amp; Engineering</div>
       <h1>Productivity at Lower Energy Costs</h1>
-      <p class="lead">We deliver energy assessments, solar integration, industrial automation, electrical systems and equipment retrofits</p>
+      <p class="lead">We deliver energy assessments, solar integration, industrial automation, electrical systems and equipment retrofits.</p>
       <div class="hero-ctas">
         <a class="btn btn-hero" href="#services">Learn more
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
