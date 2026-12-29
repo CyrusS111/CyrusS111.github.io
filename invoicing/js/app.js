@@ -329,8 +329,8 @@ VIEWS.editor = number => {
     <div class="card" style="margin-bottom:16px"><div class="form-grid" id="head">
       <label class="f">Type<select name="type" ${existing ? 'disabled' : ''}><option ${inv.type === 'Quotation' ? 'selected' : ''}>Quotation</option><option ${inv.type === 'Invoice' ? 'selected' : ''}>Invoice</option></select></label>
       <label class="f">Number<input name="number" value="${esc(existing ? inv.number : Store.nextNumber(inv.type))}" ${existing ? 'readonly' : ''}></label>
-      <label class="f">Invoice date<input name="date" type="date" value="${esc(inv.date)}" required></label>
-      <label class="f">Due date<input name="due_date" type="date" value="${esc(inv.due_date)}"></label>
+      <label class="f">Date<input name="date" type="date" value="${esc(inv.date)}" required></label>
+      <label class="f">Due date / valid until<input name="due_date" type="date" value="${esc(inv.due_date)}"></label>
       <label class="f">Contact name<input name="client_name" value="${esc(inv.client_name)}" list="clients"></label>
       <label class="f">Tel<input name="client_tel" value="${esc(inv.client_tel)}" inputmode="tel"></label>
       <label class="f">Client company<input name="client_company" value="${esc(inv.client_company)}"></label>
