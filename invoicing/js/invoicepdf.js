@@ -259,7 +259,22 @@ const InvoicePDF = (() => {
       font(doc, true, 9.5); ink(doc, BLUE); doc.text('For EL-SYS Controls & Engineering Ltd', TX, ry + 23);
     }
     ry += 23;
-    return Math.max(py, ry) - y0;
+    let yn = Math.max(py, ry);
+
+    // Notes (full width, optional)
+    const notes = String(inv.notes || '').split(/\r?\n/).map(t => t.trim()).filter(Boolean);
+    if (notes.length) {
+      yn += 14;
+      if (draw) { font(doc, true, 10.5); ink(doc, BLUE); doc.text('Notes', M, yn); }
+      yn += 13;
+      font(doc, false, 9.5);
+      for (const t of notes) {
+        const nl = doc.splitTextToSize(t, CW);
+        if (draw) { ink(doc, [0, 0, 0]); doc.text(nl, M, yn, { lineHeightFactor: 1.25 }); }
+        yn += 12 * nl.length;
+      }
+    }
+    return yn - y0;
   }
 
   function footer(doc, s, page, pages) {

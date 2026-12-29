@@ -41,7 +41,7 @@ const SCHEMA = {
   'movements.csv': ['id', 'date', 'sku', 'type', 'qty', 'ref', 'user', 'note'],
   'invoices.csv': ['number', 'type', 'date', 'due_date', 'client_name', 'client_tel', 'client_company', 'description',
     'labor_pct', 'vat_pct', 'subtotal', 'labor', 'subtotal2', 'vat', 'grand_total', 'status', 'amount_paid',
-    'stock_applied', 'converted_to', 'created_by', 'created_at', 'updated_at', 'deleted'],
+    'stock_applied', 'converted_to', 'created_by', 'created_at', 'updated_at', 'deleted', 'notes'],
   'invoice_items.csv': ['invoice_number', 'line', 'sku', 'item', 'specification', 'qty', 'uom', 'unit_cost', 'amount'],
   'settings.csv': ['key', 'value', 'updated_at'],
 };

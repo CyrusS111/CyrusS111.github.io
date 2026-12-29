@@ -335,8 +335,10 @@ VIEWS.editor = number => {
       <label class="f">Tel<input name="client_tel" value="${esc(inv.client_tel)}" inputmode="tel"></label>
       <label class="f">Client company<input name="client_company" value="${esc(inv.client_company)}"></label>
       <label class="f">Description of service<input name="description" value="${esc(inv.description)}"></label>
-      <label class="f">Labor %<input name="labor_pct" type="number" min="0" step="any" value="${esc(inv.labor_pct)}"></label>
-      <label class="f">VAT %<input name="vat_pct" type="number" min="0" step="any" value="${esc(inv.vat_pct)}"></label>
+      ${['labor', 'vat'].map(k => { const on = Store.num(inv[k + '_pct']) > 0; return `<label class="f">${k === 'vat' ? 'VAT' : 'Labor'} % (tick to include)
+        <span style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-use="${k}" ${on ? 'checked' : ''} style="width:auto" title="Include ${k === 'vat' ? 'VAT' : 'labor'}">
+        <input name="${k}_pct" type="number" min="0" step="any" value="${esc(on ? inv[k + '_pct'] : 0)}" ${on ? '' : 'disabled'} style="flex:1"></span></label>`; }).join('')}
+      <label class="f" style="grid-column:1/-1">Notes / terms on the PDF (one per line, optional)<textarea name="notes" rows="3" placeholder="e.g. Prices include 18% VAT. Ex-Works Kampala; freight and customs excluded.">${esc(inv.notes || '')}</textarea></label>
     </div></div>
     <datalist id="clients">${[...new Set(Store.invoices().map(i => i.client_name).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join('')}</datalist>
     <datalist id="stock-list">${stock.map(x => `<option value="${esc(x.name + ' | ' + x.specification)}">${esc(x.qty + ' ' + x.uom + ' in stock · ' + money(x.unit_cost))}</option>`).join('')}</datalist>
@@ -345,11 +347,17 @@ VIEWS.editor = number => {
       <div class="table-wrap"><table class="lines"><thead><tr><th>#</th><th>Item</th><th>Specification</th><th>Qty</th><th>UOM</th><th>Unit cost</th><th class="num">Amount</th><th></th></tr></thead><tbody id="lines"></tbody></table></div>
       <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;align-items:flex-start">
         <button class="btn" id="add-line">+ Add line</button>
+        <button class="btn" id="paste-open">Paste rows from a spreadsheet</button>
         <div class="totals" id="totals"></div>
+      </div>
+      <div id="paste-box" hidden style="margin-top:12px">
+        <p class="muted" style="margin:0 0 6px;font-size:13px">In your spreadsheet, select the item rows (Description, Qty, Unit, Unit price; the No. and Total columns can come along too), copy, and paste here.</p>
+        <textarea id="paste-text" rows="6" style="width:100%"></textarea>
+        <div style="display:flex;gap:8px;margin-top:6px"><button class="btn primary" id="paste-add">Add these rows</button><button class="btn" id="paste-cancel">Cancel</button></div>
       </div>
     </div>`;
 
-  const head = () => Object.fromEntries($$('#head input, #head select').map(e => [e.name, e.value]));
+  const head = () => Object.fromEntries($$('#head input, #head select, #head textarea').filter(e => e.name).map(e => [e.name, e.value]));
   const findStock = v => stock.find(x => x.name + ' | ' + x.specification === v);
   function renderLines() {
     $('#lines').innerHTML = lines.map((l, i) => {
@@ -370,9 +378,9 @@ VIEWS.editor = number => {
   function renderTotals() {
     const h = head(), t = Store.totals(h, lines);
     $('#totals').innerHTML = `<div><span>Sub total</span><span class="num">${money(t.subtotal)}</span></div>
-      <div><span>Labor (${esc(h.labor_pct || 0)}%)</span><span class="num">${money(t.labor)}</span></div>
-      <div><span>Sub total</span><span class="num">${money(t.subtotal2)}</span></div>
-      <div><span>VAT (${esc(h.vat_pct || 0)}%)</span><span class="num">${money(t.vat)}</span></div>
+      ${t.labor ? `<div><span>Labor (${esc(h.labor_pct)}%)</span><span class="num">${money(t.labor)}</span></div>
+      <div><span>Sub total</span><span class="num">${money(t.subtotal2)}</span></div>` : ''}
+      ${t.vat ? `<div><span>VAT (${esc(h.vat_pct)}%)</span><span class="num">${money(t.vat)}</span></div>` : ''}
       <div class="grand"><span>Grand total</span><span class="num">${money(t.grand_total)}</span></div>
       <div class="muted" style="font-size:12px;display:block">${esc(InvoicePDF.words(t.grand_total))} Ugandan shillings.</div>`;
   }
@@ -391,6 +399,69 @@ VIEWS.editor = number => {
   $('#lines').addEventListener('change', e => { if (e.target.dataset.k === 'qty') renderLines(); });
   $('#lines').addEventListener('click', e => { const d = e.target.dataset.del; if (d != null) { lines.splice(+d, 1); renderLines(); } });
   $('#add-line').onclick = () => { lines.push({ sku: '', item: '', specification: '', qty: 1, uom: 'PCs', unit_cost: '' }); renderLines(); $$('#lines tr:last-child input')[0].focus(); };
+  // Paste rows copied from a spreadsheet (tab-separated). Each row: [No.] Description [Spec] Qty Unit UnitPrice [Total]
+  const isNum = v => /^-?[\d,]+(\.\d+)?$/.test(v.replace(/\s|UGX/gi, ''));
+  const toNum = v => v.replace(/[^\d.-]/g, '');
+  function parseRows(text) {
+    const out = [];
+    for (const raw of text.split(/\r?\n/)) {
+      let c = raw.split('\t').map(v => v.trim()), grp = '';
+      while (c.length && !c[c.length - 1]) c.pop();
+      if (c.length >= 4 && /^\d+[a-z]?\.?$/i.test(c[0])) {                  // item number like 1, 3a
+        const g = c[0].match(/^(\d+)[a-z]/i); if (g) grp = g[1];
+        c = c.slice(1);
+      }
+      const qi = c.findIndex((v, i) => i > 0 && isNum(v));
+      if (qi < 1) continue;                                                   // header, notes or totals row
+      const text = c.slice(0, qi).filter(Boolean);
+      const rest = c.slice(qi + 1);
+      const uom = rest.length && !isNum(rest[0]) ? rest.shift() : 'PCs';
+      const cost = rest.find(isNum);
+      if (cost == null) continue;
+      let item = text[0] || '', spec = text.slice(1).join(' ');
+      if (!spec) {                                                            // one description column: split "Name (details)"
+        const m = item.match(/^(.+?)\s*\((.+)\)\s*$/);
+        if (m && !m[1].includes('(')) { item = m[1]; spec = m[2]; }
+      }
+      out.push({ sku: '', item, specification: spec, qty: toNum(c[qi]), uom, unit_cost: toNum(cost), grp });
+    }
+    // Rows numbered 3a, 3b, 3c... share one number on the PDF: give them a common item name
+    // ("185A Contactor", "205A Contactor" -> item "Contactor", spec "185A, ...")
+    for (let i = 0; i < out.length;) {
+      let j = i; while (j + 1 < out.length && out[i].grp && out[j + 1].grp === out[i].grp) j++;
+      if (j > i) {
+        const ws = out.slice(i, j + 1).map(r => r.item.split(' '));
+        let k = 0; while (ws.every(w => w.length > k && w[w.length - 1 - k] === ws[0][ws[0].length - 1 - k])) k++;
+        const common = ws[0].slice(ws[0].length - k).join(' ');
+        if (common) out.slice(i, j + 1).forEach((r, n) => {
+          const pre = ws[n].slice(0, ws[n].length - k).join(' ');
+          r.item = common; r.specification = [pre, r.specification].filter(Boolean).join(', ');
+        });
+      }
+      i = j + 1;
+    }
+    out.forEach(r => delete r.grp);
+    return out;
+  }
+  $('#paste-open').onclick = () => { $('#paste-box').hidden = false; $('#paste-text').focus(); };
+  $('#paste-cancel').onclick = () => { $('#paste-box').hidden = true; $('#paste-text').value = ''; };
+  $('#paste-add').onclick = () => {
+    const rows = parseRows($('#paste-text').value);
+    if (!rows.length) return toast('No item rows found. Copy the rows with the quantities and prices.');
+    for (let i = lines.length - 1; i >= 0; i--) if (!(lines[i].item || '').trim() && !(lines[i].specification || '').trim()) lines.splice(i, 1);
+    lines.push(...rows); renderLines();
+    $('#paste-box').hidden = true; $('#paste-text').value = '';
+    toast('Added ' + rows.length + ' rows');
+  };
+
+  // Labor / VAT switches: unticked sets the rate to 0, and the PDF then leaves that row out
+  $('#head').addEventListener('change', e => {
+    const k = e.target.dataset.use; if (!k) return;
+    const box = $('#head [name=' + k + '_pct]');
+    box.disabled = !e.target.checked;
+    box.value = e.target.checked ? (Store.num(s['default_' + k + '_pct']) || (k === 'vat' ? 18 : 30)) : 0;
+    renderTotals();
+  });
   $('#head').addEventListener('input', e => {
     if (e.target.name === 'type' && !existing) $('#head [name=number]').value = Store.nextNumber(e.target.value);
     renderTotals(); if (e.target.name === 'type') renderLines();
