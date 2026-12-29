@@ -347,11 +347,11 @@ VIEWS.editor = number => {
       <div class="table-wrap"><table class="lines"><thead><tr><th>#</th><th>Item</th><th>Specification</th><th>Qty</th><th>UOM</th><th>Unit cost</th><th class="num">Amount</th><th></th></tr></thead><tbody id="lines"></tbody></table></div>
       <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;align-items:flex-start">
         <button class="btn" id="add-line">+ Add line</button>
-        <button class="btn" id="paste-open">Paste rows from a spreadsheet</button>
+        <button class="btn" id="paste-open">Import from a spreadsheet</button>
         <div class="totals" id="totals"></div>
       </div>
       <div id="paste-box" hidden style="margin-top:12px">
-        <p class="muted" style="margin:0 0 6px;font-size:13px">In your spreadsheet, select the item rows (Description, Qty, Unit, Unit price; the No. and Total columns can come along too), copy, and paste here.</p>
+        <p class="muted" style="margin:0 0 6px;font-size:13px">In your spreadsheet, select the whole quotation (title, Client, Date, the item rows, TOTAL and Notes) or just the item rows, copy, and paste here. Client, date, description, items and notes are filled in for you; check them before saving.</p>
         <textarea id="paste-text" rows="6" style="width:100%"></textarea>
         <div style="display:flex;gap:8px;margin-top:6px"><button class="btn primary" id="paste-add">Add these rows</button><button class="btn" id="paste-cancel">Cancel</button></div>
       </div>
@@ -399,30 +399,73 @@ VIEWS.editor = number => {
   $('#lines').addEventListener('change', e => { if (e.target.dataset.k === 'qty') renderLines(); });
   $('#lines').addEventListener('click', e => { const d = e.target.dataset.del; if (d != null) { lines.splice(+d, 1); renderLines(); } });
   $('#add-line').onclick = () => { lines.push({ sku: '', item: '', specification: '', qty: 1, uom: 'PCs', unit_cost: '' }); renderLines(); $$('#lines tr:last-child input')[0].focus(); };
-  // Paste rows copied from a spreadsheet (tab-separated). Each row: [No.] Description [Spec] Qty Unit UnitPrice [Total]
+  // Import from a spreadsheet: copy the whole quotation sheet (or just the item rows) and paste.
+  // Reads the title line, "Client:", "Date:", the item rows, "Notes:" and the TOTAL line.
   const isNum = v => /^-?[\d,]+(\.\d+)?$/.test(v.replace(/\s|UGX/gi, ''));
   const toNum = v => v.replace(/[^\d.-]/g, '');
-  function parseRows(text) {
-    const out = [];
+  const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  function parseDate(t) {
+    let m = t.match(/([A-Za-z]{3,})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/);          // December 29, 2026
+    if (m && MONTHS.includes(m[1].slice(0, 3).toLowerCase())) return [m[3], MONTHS.indexOf(m[1].slice(0, 3).toLowerCase()) + 1, m[2]];
+    m = t.match(/(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,})\.?,?\s+(\d{4})/);               // 29 December 2026
+    if (m && MONTHS.includes(m[2].slice(0, 3).toLowerCase())) return [m[3], MONTHS.indexOf(m[2].slice(0, 3).toLowerCase()) + 1, m[1]];
+    m = t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/) || null; if (m) return [m[1], m[2], m[3]];
+    m = t.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); if (m) return [m[3], m[2], m[1]];           // 29/12/2026
+    return null;
+  }
+  const iso = d => d && d[0] + '-' + String(d[1]).padStart(2, '0') + '-' + String(d[2]).padStart(2, '0');
+  // "45A Contactor 3P NC1-2510 (240V AC 50Hz)" -> item "45A Contactor 3P", spec "NC1-2510, 240V AC 50Hz"
+  function splitDesc(d) {
+    let item = d.trim(); const got = [];
+    for (;;) {
+      const p = item.match(/^(.+?)\s*\(([^()]+)\)\s*$/);
+      if (p && p[1].trim()) { got.push(p[2].trim()); item = p[1].trim(); continue; }
+      const c = item.match(/^(.+?)\s+([A-Z]{2,}[A-Z0-9]*[-\/]?\d[A-Z0-9\-\/.]*)$/);                // model code like NC1-1810, NS2
+      if (c && c[1].trim()) { got.push(c[2]); item = c[1].trim(); continue; }
+      break;
+    }
+    return { item, spec: got.reverse().join(', ') };
+  }
+  function parseSheet(text) {
+    const out = [], notes = [], head = {}; let inNotes = false, total = null;
     for (const raw of text.split(/\r?\n/)) {
       let c = raw.split('\t').map(v => v.trim()), grp = '';
       while (c.length && !c[c.length - 1]) c.pop();
+      if (!c.length) continue;
+      const line = c.filter(Boolean).join(', ');                 // cells that a comma split back into one sentence
+      if (/^notes?\s*:?\s*$/i.test(line)) { inNotes = true; continue; }
+      if (inNotes) { notes.push(line.replace(/^\d+[.)]\s*/, '')); continue; }
+      if (/^client\s*:/i.test(line)) {
+        const v = line.replace(/^client\s*:\s*/i, '').split(/\s*\|\s*|,?\s*(?:e-?mail|tel|phone)\s*:/i)[0].trim(), m = v.match(/^(.+?)\s*\((.+)\)$/);
+        head.client_name = m ? m[1] : v; if (m) head.client_company = m[2];
+        const tel = line.match(/(?:tel|phone|mobile)\s*:?\s*([+\d][\d\s-]{6,})/i); if (tel) head.client_tel = tel[1].trim();
+        continue;
+      }
+      if (/^date\s*:/i.test(line)) {
+        const d = parseDate(line); if (d) head.date = iso(d);
+        const vu = line.match(/valid\s+until\s*:?\s*(.+?)(\||$)/i); if (vu && parseDate(vu[1])) head.due_date = iso(parseDate(vu[1]));
+        if (/vat\s*incl/i.test(line)) head.vatIncl = true;
+        continue;
+      }
+      const t = line.match(/^(?:quotation|invoice|proforma)\b[^-–:]*[-–:]\s*(.+)$/i);
+      if (t && !c.slice(1).some(isNum)) { head.description = t[1].trim(); continue; }
+      if (/^total\b/i.test(c.filter(Boolean)[0] || '')) {
+        if (/vat\s*incl/i.test(line)) head.vatIncl = true;
+        const n = c.filter(isNum).pop(); if (n) total = +toNum(n); continue;
+      }
       if (c.length >= 4 && /^\d+[a-z]?\.?$/i.test(c[0])) {                  // item number like 1, 3a
         const g = c[0].match(/^(\d+)[a-z]/i); if (g) grp = g[1];
         c = c.slice(1);
-      }
+      } else if (!c[0]) c = c.slice(c.findIndex(Boolean));
       const qi = c.findIndex((v, i) => i > 0 && isNum(v));
-      if (qi < 1) continue;                                                   // header, notes or totals row
-      const text = c.slice(0, qi).filter(Boolean);
+      if (qi < 1) continue;                                                   // title, header or other text
+      const words = c.slice(0, qi).filter(Boolean);
       const rest = c.slice(qi + 1);
       const uom = rest.length && !isNum(rest[0]) ? rest.shift() : 'PCs';
       const cost = rest.find(isNum);
       if (cost == null) continue;
-      let item = text[0] || '', spec = text.slice(1).join(' ');
-      if (!spec) {                                                            // one description column: split "Name (details)"
-        const m = item.match(/^(.+?)\s*\((.+)\)\s*$/);
-        if (m && !m[1].includes('(')) { item = m[1]; spec = m[2]; }
-      }
+      let item = words[0] || '', spec = words.slice(1).join(' ');
+      if (!spec) ({ item, spec } = splitDesc(item));
       out.push({ sku: '', item, specification: spec, qty: toNum(c[qi]), uom, unit_cost: toNum(cost), grp });
     }
     // Rows numbered 3a, 3b, 3c... share one number on the PDF: give them a common item name
@@ -441,17 +484,29 @@ VIEWS.editor = number => {
       i = j + 1;
     }
     out.forEach(r => delete r.grp);
-    return out;
+    return { rows: out, head, notes, total };
   }
   $('#paste-open').onclick = () => { $('#paste-box').hidden = false; $('#paste-text').focus(); };
   $('#paste-cancel').onclick = () => { $('#paste-box').hidden = true; $('#paste-text').value = ''; };
   $('#paste-add').onclick = () => {
-    const rows = parseRows($('#paste-text').value);
+    const { rows, head: h, notes, total } = parseSheet($('#paste-text').value);
     if (!rows.length) return toast('No item rows found. Copy the rows with the quantities and prices.');
     for (let i = lines.length - 1; i >= 0; i--) if (!(lines[i].item || '').trim() && !(lines[i].specification || '').trim()) lines.splice(i, 1);
-    lines.push(...rows); renderLines();
+    lines.push(...rows);
+    const set = (k, v) => { const e = $('#head [name=' + k + ']'); if (e && v != null && v !== '') e.value = v; };
+    ['client_name', 'client_company', 'client_tel', 'description'].forEach(k => set(k, h[k]));
+    if (h.date) { set('date', h.date); if (!h.due_date && Store.num(s.due_days)) set('due_date', addDays(h.date, Store.num(s.due_days))); }
+    set('due_date', h.due_date);
+    if (notes.length) { const n = $('#head [name=notes]'); n.value = [n.value.trim(), ...notes].filter(Boolean).join('\n'); }
+    if (h.vatIncl) for (const k of ['labor', 'vat']) {         // prices already final: no labor or VAT on top
+      const box = $('#head [data-use=' + k + ']'); box.checked = false;
+      const pct = $('#head [name=' + k + '_pct]'); pct.value = 0; pct.disabled = true;
+    }
+    renderLines();
     $('#paste-box').hidden = true; $('#paste-text').value = '';
-    toast('Added ' + rows.length + ' rows');
+    const got = Store.totals(head(), lines).grand_total;
+    const msg = 'Added ' + rows.length + ' rows' + (h.vatIncl ? ' (VAT inclusive: labor and VAT switched off)' : '');
+    toast(total != null && Math.abs(got - total) > 1 ? msg + '. Check: the sheet total is ' + money(total) + ' but the app has ' + money(got) : msg + (total != null ? ', total matches the sheet' : ''));
   };
 
   // Labor / VAT switches: unticked sets the rate to 0, and the PDF then leaves that row out
